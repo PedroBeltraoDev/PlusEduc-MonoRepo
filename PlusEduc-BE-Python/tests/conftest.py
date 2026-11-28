@@ -80,9 +80,12 @@ def teacher_documents() -> list[dict]:
 @pytest.fixture
 def settings() -> Settings:
 
+    # _env_file=None: os testes unitários não dependem do .env da máquina (Sprint 12, S12-01)
     return Settings(
+        _env_file=None,
         app_env="test",
         jwt_secret="test-only-secret-that-is-not-production",
+        jwt_expiration_ms=1_800_000,
         mongodb_uri="mongodb://127.0.0.1:27018",
         mongodb_required=False,
         mongodb_server_selection_timeout_ms=50,

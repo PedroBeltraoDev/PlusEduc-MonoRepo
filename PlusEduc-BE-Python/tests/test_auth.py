@@ -28,7 +28,7 @@ def test_valid_teacher_login_has_exact_base_contract(client):
         "name",
     }
     assert response.json()["tokenType"] == "Bearer"
-    assert response.json()["expiresIn"] == 28_800
+    assert response.json()["expiresIn"] == 1_800  # 30 min, o padrão desde a atualização de segurança
     assert response.json()["userId"] == "teacher-1"
     assert response.json()["userEmail"] == "teacher@example.com"
     assert response.json()["role"] == "TEACHER"

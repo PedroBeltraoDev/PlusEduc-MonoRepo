@@ -255,7 +255,10 @@ def _(x):
 def _(x):
     mine = {i["id"] for i in P("/api/classrooms").json()}
     every = {i["id"] for i in c.get("/api/classrooms", headers=H(TOK["admin"])).json()}
-    alheia = next(i for i in every - mine)
+    # SEG-02 e SEG-03 precisam de um aluno ativo nessa turma: a ordem de um set não é fixa e uma turma vazia
+    # (por exemplo a criada em TUR-17) fazia os dois casos falharem por StopIteration (corrigido na Sprint 12)
+    alheia = next((i for i in sorted(every - mine) if db.students.find_one({"active": {"$ne": False}, "class_id": i})),
+                  next(iter(every - mine)))
     a = P(f"/api/classrooms/{alheia}")
     b = c.get(f"/api/classrooms/{alheia}", headers=H(TOK["admin"]))
     X["turma_alheia"] = alheia
