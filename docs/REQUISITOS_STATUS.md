@@ -1,4 +1,4 @@
-# Situação dos requisitos (Sprint 11 — versão 1.0.0-rc.1 com a atualização de segurança)
+# Situação dos requisitos (Sprint 12 — versão final 1.0.0)
 
 Rastreabilidade entre o plano de projeto (`PLANO_DE_PROJETO_FABRICA_DE_SOFTWARE.md`) e o sistema como está hoje.
 "Evidência" aponta o caso de teste que exercita o requisito (catálogo em `docs/sprint-09/resultados/`) ou o documento da sprint em que foi demonstrado.
@@ -51,7 +51,7 @@ Rastreabilidade entre o plano de projeto (`PLANO_DE_PROJETO_FABRICA_DE_SOFTWARE.
 | RNF11 | Recomendação sempre com justificativa | Parcial | a recomendação existente traz as evidências; não há tela |
 | RNF12 | Mensagens de erro claras; modo alternativo da IA sinalizado | Concluído | VAL-UI-01 a VAL-UI-15; mensagens de validação traduzidas na Sprint 09 |
 | RNF13 | Arquitetura em camadas | Concluído | `docs/ARQUITETURA.md` |
-| RNF14 | Testes de backend e verificação de tipos e build do frontend a cada sprint | Concluído | 192 testes de backend (Sprint 11); `type-check` (modo estrito, sem código não usado) e `build` sem erros |
+| RNF14 | Testes de backend e verificação de tipos e build do frontend a cada sprint | Concluído | 193 testes de backend (Sprint 12); `type-check` (modo estrito, sem código não usado) e `build` sem erros |
 | RNF15 | Health check e OpenAPI publicados automaticamente | **Parcial** | `/health`, `/docs` e `/redoc` documentados em português; `docs/API.md` e `docs/api/openapi.json` gerados do código. Sem CI. |
 | RNF16 | Configuração por ambiente | Concluído | `.env.example` |
 | RNF17 | Windows e Linux, Python 3.11+, MongoDB local, Node 18+ | Parcial | validado só no Windows 11 (Python 3.12, Node 22) |
@@ -61,4 +61,4 @@ Rastreabilidade entre o plano de projeto (`PLANO_DE_PROJETO_FABRICA_DE_SOFTWARE.
 
 B01 a B14 concluídos, **exceto B07** (repositório e ambiente existem, mas o CI de testes não foi implementado: a suíte depende de dados
 existentes no banco e os testes rodam manualmente); B15 (predição) pendente; B16 parcial; B17 e B18 pendentes; B19 parcial; B20 a B24
-concluídos (B24 com 192 testes); B25: documentação final (README, API, modelo de dados, manuais do usuário e técnico, regras de negócio) consolidada na Sprint 11, vídeos pendentes (entrega final).
+concluídos (B24 com 193 testes); B25: documentação final (README, API, modelo de dados, manuais do usuário e técnico, regras de negócio) consolidada na Sprint 11, vídeos pendentes (entrega final).

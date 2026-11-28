@@ -1,0 +1,87 @@
+{
+ "executado_em": "2026-11-28T14:15:58",
+ "total_automatizado_s": 108.5,
+ "previsto_s": 600,
+ "blocos": [
+  {
+   "bloco": "1. Abertura e login",
+   "previsto_s": 45,
+   "medido_s": 12.5,
+   "ok": true,
+   "observacao": "login da professora em /dashboard"
+  },
+  {
+   "bloco": "2. Dashboard com filtros e alunos em atenção",
+   "previsto_s": 75,
+   "medido_s": 5.4,
+   "ok": true,
+   "observacao": "indicadores e gráficos carregados"
+  },
+  {
+   "bloco": "3. Turmas, matérias por série e cadastro",
+   "previsto_s": 75,
+   "medido_s": 7.4,
+   "ok": true,
+   "observacao": "turma 7º Ano do Ensino Fundamental D com 1 aluno(s)"
+  },
+  {
+   "bloco": "4. Geração com IA a partir da recomendação",
+   "previsto_s": 90,
+   "medido_s": 16.5,
+   "ok": true,
+   "observacao": "gerada em 3.5s por Google Gemini: \"Atividade de Reforço: Matemática - Revisão dos conteúdos recentes\" (4 questões)"
+  },
+  {
+   "bloco": "5. Aluno responde no portal",
+   "previsto_s": 90,
+   "medido_s": 18.0,
+   "ok": true,
+   "observacao": "4 questão(ões) objetiva(s) respondida(s) e enviadas"
+  },
+  {
+   "bloco": "6. Professora acompanha e lança no boletim",
+   "previsto_s": 60,
+   "medido_s": 11.1,
+   "ok": true,
+   "observacao": "nota da atividade gravada no boletim do aluno"
+  },
+  {
+   "bloco": "7. Notas e Frequência e Relatórios",
+   "previsto_s": 60,
+   "medido_s": 9.6,
+   "ok": true,
+   "observacao": "telas de notas e relatórios carregadas"
+  },
+  {
+   "bloco": "8. ADMIN: escola inteira e histórico",
+   "previsto_s": 60,
+   "medido_s": 16.0,
+   "ok": true,
+   "observacao": "turmas da escola, histórico e configurações"
+  },
+  {
+   "bloco": "9. API documentada e saúde do sistema",
+   "previsto_s": 45,
+   "medido_s": 8.0,
+   "ok": true,
+   "observacao": "banco: ok; OpenCL: Ellesmere (ativo: True)"
+  }
+ ],
+ "aprovados": 9,
+ "health": {
+  "status": "ok",
+  "service": "PlusEduc API",
+  "version": "1.0.0",
+  "environment": "development",
+  "database": "ok",
+  "timestamp": "2026-11-28T17:15:53.339792Z",
+  "opencl": {
+   "enabled": true,
+   "active": true,
+   "device": "Ellesmere",
+   "minRecords": 50000,
+   "kernelCalls": 0,
+   "error": null
+  }
+ }
+}

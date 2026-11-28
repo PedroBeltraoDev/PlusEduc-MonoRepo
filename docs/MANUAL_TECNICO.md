@@ -1,6 +1,6 @@
 # Manual Técnico — PlusEduc
 
-**Versão:** 1.0.0-rc.1 · **Grupo 08** · Fábrica de Software + Tópicos Avançados · UNINASSAU · novembro de 2026
+**Versão:** 1.0.0 · **Grupo 08** · Fábrica de Software + Tópicos Avançados · UNINASSAU · novembro de 2026
 
 Este manual reúne o que é preciso para entender, instalar, executar e manter o PlusEduc. Ele descreve a versão da
 branch `main` do repositório <https://github.com/PedroBeltraoDev/PlusEduc-MonoRepo>. Os detalhes de cada assunto ficam
@@ -72,7 +72,7 @@ Detalhes: [`ARQUITETURA.md`](ARQUITETURA.md).
 | Frontend | React 18, TypeScript 5 (modo estrito), Vite 6, Tailwind CSS 4, React Router 7, Radix UI (diálogos), Recharts (gráficos), Motion (animações), Sonner (avisos), lucide-react (ícones), next-themes (tema claro/escuro) |
 | Banco | MongoDB 6 ou superior |
 | Desktop | Electron e electron-builder (instalador Windows); a API é compilada com Nuitka |
-| Qualidade | pytest (192 testes), TypeScript em modo estrito sem código não usado, build de produção do Vite, Selenium (regressão pela interface) |
+| Qualidade | pytest (193 testes), TypeScript em modo estrito sem código não usado, build de produção do Vite, Selenium (regressão pela interface) |
 
 As dependências com versão estão em `PlusEduc-BE-Python/requirements.txt` (execução), `requirements-dev.txt` (testes),
 `requirements-compile.txt` (compilação com Nuitka), `PlusEduc-UI/package.json` e `PlusEduc-Desktop/package.json`.
@@ -318,7 +318,7 @@ O ponto de partida previsto é a recomendação da seção 10.2 e as estatístic
 ```powershell
 cd PlusEduc-BE-Python
 $env:MONGODB_DATABASE = "pluseduc_teste"      # use um banco descartável (cópia do escola_db)
-.\.venv\Scripts\python.exe -m pytest -q        # 192 testes
+.\.venv\Scripts\python.exe -m pytest -q        # 193 testes
 
 cd ..\PlusEduc-UI
 npm run type-check

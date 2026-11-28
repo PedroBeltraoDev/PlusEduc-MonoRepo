@@ -1,6 +1,6 @@
 # PlusEduc — Plataforma de Gestão Pedagógica com Análise de Aprendizagem
 
-**Versão:** 1.0.0-rc.1 (release candidate, Sprint 10) · **Grupo 08** · Fábrica de Software + Tópicos Avançados · Ciência da Computação, UNINASSAU · 2026.2
+**Versão:** 1.0.0 (versão final, Sprint 12 — code freeze, tag `v1.0.0`) · **Grupo 08** · Fábrica de Software + Tópicos Avançados · Ciência da Computação, UNINASSAU · 2026.2
 
 O PlusEduc é um sistema web para escolas de educação básica (Ensino Fundamental e Médio, currículo alinhado à BNCC).
 Professores e administradores gerenciam turmas, alunos, atividades, notas e frequência e acompanham indicadores e
@@ -34,7 +34,7 @@ registros em informação de ação:
 | Backend (`PlusEduc-BE-Python`) | Python 3.12, FastAPI, Pydantic 2, PyMongo, PyJWT, bcrypt, ReportLab e openpyxl (exportações), PyOpenCL e NumPy (estatísticas) |
 | Banco de dados | MongoDB (local), banco `escola_db` |
 | Integrações opcionais | Google Gemini (geração de atividades, com alternativa determinística) e SMTP (código de recuperação de senha) |
-| Qualidade | pytest (192 testes), verificação de tipos e build do frontend e Selenium (regressão de navegação) |
+| Qualidade | pytest (193 testes), verificação de tipos e build do frontend e Selenium (regressão de navegação) |
 
 ## Requisitos para execução
 
@@ -137,7 +137,7 @@ Abra `http://localhost:5173`. Confira a API em `http://127.0.0.1:8080/health`.
 ### Testes
 
 ```powershell
-# backend: 192 testes (use um banco descartável para não tocar nos dados de demonstração)
+# backend: 193 testes (use um banco descartável para não tocar nos dados de demonstração)
 cd PlusEduc-BE-Python
 $env:MONGODB_DATABASE = "pluseduc_teste"
 .\.venv\Scripts\python.exe -m pytest -q
@@ -204,11 +204,12 @@ O índice completo da documentação final está em [`docs/README.md`](docs/READ
 | [`docs/MODELO_DE_DADOS.md`](docs/MODELO_DE_DADOS.md) | estrutura final do banco |
 | [`docs/API.md`](docs/API.md) | documentação da API |
 | [`docs/DEMO_AND_PRESENTATION.md`](docs/DEMO_AND_PRESENTATION.md) | roteiro de demonstração |
-| [`docs/sprint-08/`](docs/sprint-08/README.md), [`docs/sprint-09/`](docs/sprint-09/README.md), [`docs/sprint-10/`](docs/sprint-10/README.md), [`docs/sprint-11/`](docs/sprint-11/README.md) | permissões verificadas, testes completos, release candidate e preparação para entrega (resultados e capturas) |
+| [`docs/ROTEIRO_VIDEOS.md`](docs/ROTEIRO_VIDEOS.md) | roteiro falado e storyboard dos dois vídeos |
+| [`docs/sprint-08/`](docs/sprint-08/README.md), [`docs/sprint-09/`](docs/sprint-09/README.md), [`docs/sprint-10/`](docs/sprint-10/README.md), [`docs/sprint-11/`](docs/sprint-11/README.md), [`docs/sprint-12/`](docs/sprint-12/README.md) | permissões verificadas, testes completos, release candidate, preparação para entrega e versão final 1.0.0 com o ensaio da apresentação (resultados e capturas) |
 
 ## Pendências conhecidas
 
-Registradas em [`docs/sprint-11/README.md`](docs/sprint-11/README.md): predição de risco, agrupamento por perfil e
+Registradas em [`docs/sprint-12/README.md`](docs/sprint-12/README.md#33-limitações-registradas-não-comprometem-as-funcionalidades-essenciais): predição de risco, agrupamento por perfil e
 otimização de grupos de reforço (RF19, RF21 e RF22), integração contínua (os testes ainda rodam manualmente) e testes
 automatizados de frontend.
 
