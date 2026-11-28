@@ -1,6 +1,6 @@
 # Manual do Usuário — PlusEduc
 
-**Versão do sistema:** 1.0.0-rc.1 · **Grupo 08** · Fábrica de Software + Tópicos Avançados · UNINASSAU · novembro de 2026
+**Versão do sistema:** 1.0.0 · **Grupo 08** · Fábrica de Software + Tópicos Avançados · UNINASSAU · novembro de 2026
 
 Este manual explica como usar o PlusEduc no dia a dia da escola. Ele foi escrito para professores, coordenação e alunos;
 não é preciso conhecer nada de programação. As imagens foram capturadas no sistema em funcionamento, com dados de

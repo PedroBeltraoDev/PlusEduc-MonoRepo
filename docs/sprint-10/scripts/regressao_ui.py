@@ -39,6 +39,18 @@ NEW_SS01 = """    d.execute_script("localStorage.setItem('accessToken','token-in
 if script == "testes_navegacao.py":
     assert OLD_SS01 in source, "o roteiro da Sprint 09 mudou: revise a troca do caso NAV-SS01"
     source = source.replace(OLD_SS01, NEW_SS01)
+# VAL-UI-10 lia o aviso logo depois do clique; o aviso "Selecione o aluno." de VAL-UI-09 (que dura 4 s) ainda estava
+# na tela e era lido no lugar do novo. Espera o aviso anterior sumir antes do clique (Sprint 12; a tela estava certa).
+OLD_V10 = """    nota.send_keys("11")
+"""
+NEW_V10 = """    nota.send_keys("11")
+    end = time.time() + 8
+    while time.time() < end and d.execute_script("return document.querySelectorAll('[data-sonner-toast]').length"):
+        time.sleep(0.2)
+"""
+if script == "testes_validacao_ui.py":
+    assert OLD_V10 in source, "o roteiro da Sprint 09 mudou: revise a espera do caso VAL-UI-10"
+    source = source.replace(OLD_V10, NEW_V10)
 # capturas e manifestos vão para docs/sprint-10/evidencias, nunca para a pasta da Sprint 09
 source = source.replace('evid.OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "evidencias")', "evid.OUT = evid._OUT_DIR")
 sys.argv = [script, out]

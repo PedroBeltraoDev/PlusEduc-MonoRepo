@@ -1,0 +1,98 @@
+[
+ {
+  "arquivo": "e01_login.png",
+  "legenda": "Ensaio — tela de login (abertura)",
+  "url": "http://127.0.0.1:5193/login",
+  "hora": "28/11/2026 14:14:19"
+ },
+ {
+  "arquivo": "e02_dashboard.png",
+  "legenda": "Ensaio — dashboard da professora: indicadores, gráficos e alunos em atenção",
+  "url": "http://127.0.0.1:5193/dashboard",
+  "hora": "28/11/2026 14:14:28"
+ },
+ {
+  "arquivo": "e03_turma.png",
+  "legenda": "Ensaio — detalhe da turma: alunos, matérias e professores, atividades",
+  "url": "http://127.0.0.1:5193/turmas",
+  "hora": "28/11/2026 14:14:35"
+ },
+ {
+  "arquivo": "e04_recomendacao.png",
+  "legenda": "Ensaio — recomendação pedagógica explicável aplicada ao formulário de geração",
+  "url": "http://127.0.0.1:5193/gerar-atividade",
+  "hora": "28/11/2026 14:14:44"
+ },
+ {
+  "arquivo": "e05_atividade_gerada.png",
+  "legenda": "Ensaio — atividade gerada pela IA, com questões, gabarito e envio ao aluno",
+  "url": "http://127.0.0.1:5193/gerar-atividade",
+  "hora": "28/11/2026 14:14:52"
+ },
+ {
+  "arquivo": "e06_portal_atividades.png",
+  "legenda": "Ensaio — portal do aluno: a atividade gerada aparece na lista",
+  "url": "http://127.0.0.1:5193/aluno/atividades",
+  "hora": "28/11/2026 14:15:00"
+ },
+ {
+  "arquivo": "e07_resultado_aluno.png",
+  "legenda": "Ensaio — atividade enviada: correção automática das objetivas",
+  "url": "http://127.0.0.1:5193/aluno/atividades/6b0b0c076af5cf68f91c881b",
+  "hora": "28/11/2026 14:15:10"
+ },
+ {
+  "arquivo": "e08_atividade_professor.png",
+  "legenda": "Ensaio — detalhe da atividade para a professora: participação e respostas",
+  "url": "http://127.0.0.1:5193/atividades/6b0b0c076af5cf68f91c881b",
+  "hora": "28/11/2026 14:15:17"
+ },
+ {
+  "arquivo": "e09_notas_lancadas.png",
+  "legenda": "Ensaio — notas da atividade lançadas no boletim",
+  "url": "http://127.0.0.1:5193/atividades/6b0b0c076af5cf68f91c881b",
+  "hora": "28/11/2026 14:15:21"
+ },
+ {
+  "arquivo": "e10_notas.png",
+  "legenda": "Ensaio — Notas e Frequência da turma",
+  "url": "http://127.0.0.1:5193/notas?turma=6ac2ebfb54fb67ac5e764134",
+  "hora": "28/11/2026 14:15:25"
+ },
+ {
+  "arquivo": "e11_relatorios.png",
+  "legenda": "Ensaio — Relatórios com filtros e exportação",
+  "url": "http://127.0.0.1:5193/relatorios",
+  "hora": "28/11/2026 14:15:31"
+ },
+ {
+  "arquivo": "e12_admin_turmas.png",
+  "legenda": "Ensaio — ADMIN vê as turmas da escola inteira",
+  "url": "http://127.0.0.1:5193/turmas",
+  "hora": "28/11/2026 14:15:38"
+ },
+ {
+  "arquivo": "e13_historico.png",
+  "legenda": "Ensaio — Histórico de operações (quem, quando, o quê, antes e depois)",
+  "url": "http://127.0.0.1:5193/historico",
+  "hora": "28/11/2026 14:15:42"
+ },
+ {
+  "arquivo": "e14_admin_configuracoes.png",
+  "legenda": "Ensaio — configurações do ADMIN com a aprovação de cadastros de professor",
+  "url": "http://127.0.0.1:5193/configuracoes",
+  "hora": "28/11/2026 14:15:47"
+ },
+ {
+  "arquivo": "e15_swagger.png",
+  "legenda": "Ensaio — Swagger UI da API (/docs)",
+  "url": "http://127.0.0.1:8093/docs",
+  "hora": "28/11/2026 14:15:53"
+ },
+ {
+  "arquivo": "e16_health.png",
+  "legenda": "Ensaio — /health: banco ok e OpenCL ativo",
+  "url": "http://127.0.0.1:8093/health",
+  "hora": "28/11/2026 14:15:55"
+ }
+]

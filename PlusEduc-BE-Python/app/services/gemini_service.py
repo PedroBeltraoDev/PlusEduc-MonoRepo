@@ -26,6 +26,7 @@ class GeminiGenerationRequest:
     learning_gaps: str = ""
     disability_adaptations: tuple[str, ...] = ()
     additional_instructions: str = ""
+    grade_level: str = ""
 
 
 class GeminiService:
@@ -106,6 +107,13 @@ class GeminiService:
             f"Formato predominante: {request.format}",
             "As questões devem ser corretas, relevantes ao tópico e prontas para uso em sala.",
         ]
+        if request.grade_level.strip():
+            # Sem a série, o modelo escolhia conteúdos de outras etapas (ex.: trigonometria e matrizes para o 7º ano).
+            lines.extend([
+                f"Série dos alunos: {request.grade_level.strip()}.",
+                "O conteúdo e o vocabulário devem ser adequados a essa série, conforme a BNCC; "
+                "não use conteúdos de séries posteriores. A dificuldade é relativa a essa série.",
+            ])
         if request.learning_gaps.strip():
             lines.extend([
                 "",
@@ -128,6 +136,7 @@ class GeminiService:
             "Regras obrigatórias:",
             "- Retorne APENAS JSON válido.",
             "- Use linguagem clara em português do Brasil.",
+            "- Escreva fórmulas e números em texto simples (ex.: x², √3, 3/4); não use LaTeX nem barras invertidas.",
             "- Para MULTIPLA_ESCOLHA, forneça 4 opções.",
             '- Para VERDADEIRO_FALSO, use options com "Verdadeiro" e "Falso".',
             "- Não adicione markdown ou texto fora do JSON.",

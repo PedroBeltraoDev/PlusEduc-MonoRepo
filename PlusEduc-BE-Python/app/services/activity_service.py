@@ -82,6 +82,7 @@ class ActivityService:
             learning_gaps=learning_gaps,
             disability_adaptations=tuple(request.disabilityAdaptations or []),
             additional_instructions=request.additionalInstructions or "",
+            grade_level=str(classroom.get("grade_level") or classroom.get("gradeLevel") or ""),
         )
 
         questions: list[GeneratedQuestion]

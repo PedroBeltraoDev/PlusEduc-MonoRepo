@@ -638,7 +638,7 @@ export function GerarAtividade() {
 
               <button
                 onClick={handleGenerate}
-                disabled={submitting || loadingClassrooms || loadingSubjectTopics || subjectTopics.length === 0}
+                disabled={submitting || loadingClassrooms || loadingSubjectTopics}
                 className="w-full mt-2 bg-[#1E5AA8] hover:bg-[#0A2463] disabled:opacity-60 disabled:cursor-not-allowed text-white py-4 rounded-lg font-semibold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
               >
                 {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Wand2 className="w-5 h-5" />}

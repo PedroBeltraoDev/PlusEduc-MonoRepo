@@ -1,6 +1,7 @@
 # PlusEduc — Roteiro de demonstração e apresentação
 
-Atualizado na Sprint 11 para a versão 1.0.0-rc.1 com a atualização de segurança. Serve para a orientação, a gravação dos
+Atualizado na Sprint 12 para a versão final 1.0.0 (tag `v1.0.0`), depois do ensaio técnico completo
+([`sprint-12/README.md`](sprint-12/README.md#5-ensaio-completo-da-apresentação)). Serve para a orientação, a gravação dos
 vídeos e a banca. O passo a passo de cada tela está no [Manual do Usuário](MANUAL_DO_USUARIO.md).
 
 > **Senhas:** as contas de demonstração usam uma senha comum definida só no MongoDB local (variável
@@ -43,22 +44,29 @@ Todos os comandos rodam a partir de `PlusEduc-BE-Python`, com `PY = .\.venv\Scri
    $PY scripts\check_database.py --repair
    ```
 
-4. **Administrador da demonstração:**
+4. **Matéria de teste:** entre como ADMIN em **Matérias** e desative a matéria "Exemplo" (resíduo de um teste antigo,
+   aparece nas listas de matérias).
+
+5. **Administrador da demonstração:**
 
    ```powershell
    $PY scripts\create_admin.py --email coordenacao@pluseduc.local --name "Coordenação Pedagógica"
    ```
 
-5. **Subir o sistema:**
+6. **Subir o sistema:**
    - API: `$PY -m uvicorn app.main:app --port 8080`
    - Interface: `npm run dev`, dentro de `PlusEduc-UI`
    - Confira `http://127.0.0.1:8080/health`.
 
-6. **Escolher as contas:** uma professora com turma e alunos (por exemplo `marina.ferreira@pluseduc.local`) e um aluno
-   dessa turma (por exemplo `lucas.carvalho@aluno.local`).
+7. **Escolher as contas:** um professor com turmas e alunos e um aluno de uma dessas turmas. A `marina.ferreira@pluseduc.local`
+   tem 1 turma com 1 aluno (`lucas.carvalho@aluno.local`), o que deixa o dashboard pobre; `demo.matematica@professor.local`
+   tem 2 turmas e 10 alunos. Evite `demo.lingua.portuguesa@professor.local` (12 turmas, acima do limite de 5).
 
-7. **IA:** com `GEMINI_API_KEY` preenchida, a geração usa o Gemini. Sem chave ou sem rede, o gerador de reserva entra e
+8. **IA:** com `GEMINI_API_KEY` preenchida, a geração usa o Gemini. Sem chave ou sem rede, o gerador de reserva entra e
    a tela avisa. Vale testar a geração uma vez antes da apresentação.
+
+9. **Ensaio automático (opcional):** `docs/sprint-12/scripts/ensaio_apresentacao.py` percorre o roteiro abaixo, cronometra
+   cada bloco e acusa o que falhar (use um banco de cópia, como em `preparar_banco.py`).
 
 ## 3. Roteiro (cerca de 10 minutos, o tempo do vídeo horizontal)
 
@@ -91,6 +99,7 @@ Para a banca, ter à mão:
 
 - [ ] Backup do `escola_db` feito.
 - [ ] Migração aplicada e `check_database.py` sem erros.
+- [ ] Matéria "Exemplo" desativada.
 - [ ] Administrador criado e testado.
 - [ ] Contas de professora e aluno testadas (login).
 - [ ] Geração com IA testada (Gemini ou alternativa).

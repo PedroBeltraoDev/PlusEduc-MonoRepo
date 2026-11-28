@@ -1,7 +1,7 @@
 # Documentação final — PlusEduc
 
-Índice da documentação consolidada na Sprint 11. Todos os documentos descrevem a versão da branch `main`
-(1.0.0-rc.1 com a atualização de segurança); onde a implementação mudou em relação ao planejado, vale o que está aqui.
+Índice da documentação consolidada na Sprint 11 e atualizada na Sprint 12. Todos os documentos descrevem a versão da branch `main`
+(**1.0.0**, congelada na tag `v1.0.0`); onde a implementação mudou em relação ao planejado, vale o que está aqui.
 
 ## Para usar e operar
 
@@ -10,6 +10,7 @@
 | [Manual do Usuário](MANUAL_DO_USUARIO.md) | uso do sistema por professor, administrador e aluno, com telas, passo a passo, mensagens e perguntas frequentes |
 | [Manual Técnico](MANUAL_TECNICO.md) | arquitetura, tecnologias, módulos, banco, instalação, variáveis de ambiente, execução, APIs, IA e processamento, segurança, testes e manutenção |
 | [Roteiro de demonstração](DEMO_AND_PRESENTATION.md) | preparação do banco de demonstração, roteiro de 10 minutos e checklist |
+| [Roteiro dos vídeos](ROTEIRO_VIDEOS.md) | roteiro falado, divisão das falas e storyboard dos vídeos horizontal e vertical |
 | [Dados de demonstração](DEMO_DATA_POPULATION.md) | seed reproduzível do ambiente local |
 
 ## Requisitos, casos de uso e regras
@@ -37,6 +38,7 @@
 | [`sprint-09/`](sprint-09/README.md) | testes completos (API, navegação, validação) e 12 bugs corrigidos |
 | [`sprint-10/`](sprint-10/README.md) | release candidate e, em [`sprint-10/entrega/`](sprint-10/entrega/README.md), a verificação da versão entregue |
 | [`sprint-11/`](sprint-11/README.md) | revisão completa do código, correções, organização do repositório e manuais |
+| [`sprint-12/`](sprint-12/README.md) | versão final 1.0.0: code freeze, correções, evidências, ensaio da apresentação e vídeos |
 
 Os documentos das Sprints 01 a 07 (plano, documento técnico e módulos) foram entregues em PDF no Teams; o conteúdo
 deles que continua válido está consolidado nos documentos acima.
