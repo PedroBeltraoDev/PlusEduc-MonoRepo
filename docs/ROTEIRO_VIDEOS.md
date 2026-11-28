@@ -1,6 +1,12 @@
 # PlusEduc — Roteiro dos vídeos da entrega final
 
-Planejado na Sprint 12 (28/11/2026) para a versão 1.0.0. Dois vídeos obrigatórios:
+Planejado na Sprint 12 (28/11/2026) para a versão 1.0.0.
+
+> **Versão preliminar produzida em 28/11:** os dois vídeos foram feitos como pitch animado e narrado (vozes neurais),
+> gerados por código a partir de telas reais; veja [`videos/`](videos/README.md). Este roteiro, com as falas da equipe,
+> serve para a apresentação ao vivo na banca e para uma eventual versão narrada pelos integrantes.
+
+Dois vídeos obrigatórios:
 
 | Vídeo | Formato | Duração | Estilo |
 |---|---|---|---|

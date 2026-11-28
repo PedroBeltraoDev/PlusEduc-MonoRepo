@@ -76,3 +76,13 @@ def test_recommendation_returns_diagnostic_when_student_has_no_learning_data():
     assert result.recommendedTopic == "Revisão dos conteúdos recentes"
     assert result.recommendedQuestionsCount == 3
     assert result.evidences[0].signal == "diagnóstico inicial"
+
+
+def test_rationale_uses_portuguese_labels_instead_of_internal_codes():
+    """Sprint 12 (S12-07): a tela mostrava "nível high" e "dificuldade facil"."""
+    selected = {"topic": "Frações", "subject": "Matemática", "average": 6.0}
+    text = PedagogicalRecommendationService._rationale(selected, "HIGH", "FACIL")
+    assert "prioridade alta" in text and "dificuldade fácil" in text
+    assert "high" not in text.lower() and "facil " not in text
+    text = PedagogicalRecommendationService._rationale(selected, "MEDIUM", "DIFICIL")
+    assert "prioridade média" in text and "dificuldade difícil" in text

@@ -201,9 +201,12 @@ class PedagogicalRecommendationService:
             f" A média atual em {selected['subject']} é {selected['average']:.1f}/10."
             if selected["average"] is not None else " Ainda não há média registrada para a matéria."
         )
+        # Os códigos internos (HIGH, FACIL...) apareciam crus na tela: "nível high", "dificuldade facil" (Sprint 12, S12-07)
+        prioridade = {"HIGH": "alta", "MEDIUM": "média", "LOW": "baixa"}.get(priority.upper(), priority.lower())
+        dificuldade = {"FACIL": "fácil", "MEDIO": "média", "DIFICIL": "difícil"}.get(difficulty.upper(), difficulty.lower())
         return (
-            f"A lacuna {selected['topic']} foi priorizada com nível {priority.lower()} "
-            f"para uma atividade de dificuldade {difficulty.lower()}." + average_text
+            f"A lacuna {selected['topic']} recebeu prioridade {prioridade} "
+            f"e pede uma atividade de dificuldade {dificuldade}." + average_text
         )
 
     @staticmethod

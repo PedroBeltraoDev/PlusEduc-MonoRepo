@@ -84,6 +84,7 @@ Capturadas pelo ensaio técnico (`scripts/ensaio_apresentacao.py`), na ordem da 
 | S12-04 | Teste `test_valid_teacher_login_has_exact_base_contract` dependia do `.env` da máquina (esperava token de 8 h; o padrão é 30 min desde a atualização de segurança). Falhava em uma instalação limpa. | média (confiabilidade da suíte) | `pytest` na instalação limpa da Sprint 12 | os testes unitários ignoram o `.env` (`_env_file=None`) e fixam 30 min (`tests/conftest.py`, `tests/test_auth.py`) | `pytest`: 193 aprovados |
 | S12-05 | `docs/API.md` e `openapi.json` sem o campo `hasPortalAccess` (criado na Sprint 11) e com a versão antiga | baixa | regeneração da documentação | `scripts/export_api_docs.py` | arquivos regenerados |
 | S12-06 | Roteiros de regressão instáveis: SEG-02/03 escolhiam ao acaso uma turma alheia que podia estar vazia; VAL-UI-10 lia o aviso do caso anterior; AUT-17 precisava rodar a partir da pasta do backend | baixa (só os roteiros; o sistema estava certo) | regressões da Sprint 12 | turma alheia com aluno; espera o aviso anterior sumir; instrução de execução documentada (seção 7) | 111/111 e 15/15 |
+| S12-07 | **Justificativa da recomendação com códigos internos:** a tela da IA mostrava "priorizada com nível high" e "dificuldade facil". Encontrado ao capturar as telas dos vídeos, depois do congelamento. | média (texto visível no componente de IA) | revisão das telas dos vídeos | rótulos em português: prioridade alta/média/baixa, dificuldade fácil/média/difícil (`pedagogical_recommendation_service.py`) | teste novo `test_rationale_uses_portuguese_labels_instead_of_internal_codes`; `pytest`: 194 aprovados. Entra na versão **1.0.1** (seção 4) |
 
 ### 3.2 Defeitos das sprints anteriores
 
@@ -120,7 +121,9 @@ Regras a partir do congelamento:
    por pull request, com o `pytest` e as regressões rodados antes;
 3. qualquer correção depois da tag gera uma versão `1.0.x` com nova tag; a `v1.0.0` não é movida.
 
-Mudanças da Sprint 12 no código da aplicação: só as correções S12-01 a S12-03 e o número da versão. O restante são
+Mudanças da Sprint 12 no código da aplicação: só as correções S12-01 a S12-03 e o número da versão. Depois do
+congelamento entrou uma única correção (S12-07, texto da recomendação), seguindo a regra 3: versão **1.0.1**, com tag
+própria, sem mover a `v1.0.0`. O restante são
 testes, roteiros e documentação.
 
 ## 5. Ensaio completo da apresentação
@@ -188,46 +191,45 @@ ajustes serão registrados na entrega final.
 
 | Ajuste | Responsável | Situação |
 |---|---|---|
-| Preparar o `escola_db` para a gravação: backup, migração, reparo, ADMIN, desativar "Exemplo" ([checklist](../DEMO_AND_PRESENTATION.md#5-checklist)) | equipe | pendente |
-| Gravar e editar os dois vídeos (seção 7) | equipe | roteiros prontos; gravação a partir de 30/11 |
+| Preparar o `escola_db` para a gravação: backup, migração, reparo, desativar "Exemplo" ([checklist](../DEMO_AND_PRESENTATION.md#5-checklist)) | equipe | **feito em 28/11**: backup (cópia `escola_db_backup_20261128` e arquivos BSON), migração aplicada, 3 atividades e 3 respostas órfãs removidas, "Exemplo" desativada; verificação: 22 itens, 0 erros |
+| Criar o administrador no `escola_db` (`scripts/create_admin.py`; a senha é definida por quem cria) | Scrum Master | pendente |
+| Vídeos (seção 7) | equipe | **versão preliminar pronta em 28/11**; revisão da equipe até 04/12 |
 | Ensaio falado com cronômetro (seção 5.2) | equipe | marcado para 29/11 |
 | Publicar a tag `v1.0.0` e a release | Scrum Master | ver seção 4 |
 
 ## 7. Vídeos
 
-**Andamento:** planejamento concluído em 28/11 (formato, roteiro falado completo, divisão das falas, storyboard do
-Reels, ferramentas e cronograma); nenhum trecho gravado ainda. Detalhes em [`ROTEIRO_VIDEOS.md`](../ROTEIRO_VIDEOS.md).
+**Andamento:** a **versão preliminar dos dois vídeos foi produzida em 28/11**, no formato de pitch animado e narrado.
+Os vídeos são gerados por código a partir de telas reais do sistema em execução: a professora gera uma atividade com
+o Gemini, a aluna responde e a nota vai ao boletim. Como foram feitos, e como gerá-los de novo, está em
+[`docs/videos/`](../videos/README.md). O roteiro falado com as falas da equipe ([`ROTEIRO_VIDEOS.md`](../ROTEIRO_VIDEOS.md))
+continua valendo para a apresentação ao vivo na banca.
 
-### 7.1 Vídeo horizontal (16:9, até 10 minutos)
+### 7.1 Vídeo horizontal (16:9) — `Grupo_08_PlusEduc_Pitch_16x9.mp4`
 
-- **Formato:** gravação de tela do sistema em execução (OBS Studio, 1920×1080, 30 fps) com narração em off dos três
-  integrantes; slides curtos para o problema, a arquitetura e o encerramento.
-- **Conteúdo, na ordem pedida:** problema e solução → arquitetura e tecnologias → funcionamento do sistema (dashboard,
-  turmas, portal do aluno, correção, relatórios, ADMIN) → componente de IA (recomendação explicável + geração com o
-  Gemini, com adaptações inclusivas) e processamento com OpenCL → encerramento.
-- **Duração prevista:** 9:45, dividida em 10 blocos (seção 5.2), cerca de 3 minutos de fala por integrante.
-- **Edição:** CapCut ou DaVinci Resolve, com zoom nos cliques da IA e da correção, legendas e música baixa só na
-  abertura e no fim.
+- **Formato:** 1920×1080, 30 fps, **4:47** (limite: 10 min); pitch animado com narração em duas vozes neurais pt-BR,
+  legendas sincronizadas com a fala e trilha de fundo original (sintetizada pelo script, sem músicas de terceiros).
+- **Sequência, na ordem pedida:** pergunta de abertura → **problema** (dados espalhados, diagnóstico tardio, reforço
+  caro) → **solução** (gestão, diagnóstico e IA) → ciclo de uso → **sistema funcionando** com zoom e destaques nas telas
+  reais (dashboard, turmas, recomendação, geração com o Gemini, portal do aluno no computador e no celular, boletim,
+  relatórios, ADMIN e histórico) → **componente de IA por dentro** (contexto enviado ao Gemini, gerador de reserva,
+  OpenCL na GPU) → **arquitetura e tecnologias** → números de qualidade → equipe e encerramento.
 
-### 7.2 Vídeo vertical (9:16, Instagram)
+### 7.2 Vídeo vertical (9:16, Instagram) — `Grupo_08_PlusEduc_Reels_9x16.mp4`
 
-- **Formato:** Reels dinâmico de cerca de 40 segundos, 1080×1920, cortes a cada 2–3 s, texto grande na tela e música
-  da biblioteca do CapCut/Instagram.
-- **Storyboard:** gancho ("Professor, você só descobre a dificuldade do aluno na prova?") → planilha bagunçada →
-  dashboard com alunos em atenção → IA gerando a atividade de reforço em segundos → aluno respondendo no celular com
-  correção na hora → equipe e logo "PlusEduc · Grupo 08 · UNINASSAU".
-- **Publicação:** com marcação de **@pryscillabgoncalves** e **@antenorparnaiba** no vídeo e na legenda.
+- **Formato:** 1080×1920, 30 fps, **34 s**; legendas grandes palavra a palavra, telas do celular e da IA.
+- **Sequência:** gancho ("Professor, você só descobre a dificuldade do aluno na prova?") → painel com quem precisa de
+  ajuda → a IA cria o reforço em segundos → correção na hora no celular → evolução de cada aluno → PlusEduc, Grupo 08,
+  UNINASSAU, com **@pryscillabgoncalves** e **@antenorparnaiba** na tela final.
+- **Publicação:** legenda do post e marcações em [`ROTEIRO_VIDEOS.md`](../ROTEIRO_VIDEOS.md) (seção 2.1).
 
-### 7.3 Cronograma
+### 7.3 Próximos passos dos vídeos
 
 | Data | Atividade | Responsáveis |
 |---|---|---|
-| 29/11 | preparar o banco da gravação e ensaio falado com cronômetro | equipe |
-| 30/11 | gravar as telas dos dois vídeos | Pedro |
-| 01/12 | gravar as narrações | Pedro, André, Evandro |
-| 01–02/12 | editar o vídeo horizontal | Pedro |
-| 02–03/12 | editar o vídeo vertical | André, Evandro |
-| 04/12 | revisão final e publicação do Reels | equipe |
+| 29/11 | ensaio falado da apresentação ao vivo (seção 5.2) | equipe |
+| até 01/12 | a equipe assiste e pede ajustes (texto, ordem, tempo); os vídeos são gerados de novo pelo script | equipe |
+| 04/12 | versão final dos vídeos e publicação do Reels | equipe |
 | 05/12 | entrega final | Scrum Master |
 
 ## 8. Como reproduzir

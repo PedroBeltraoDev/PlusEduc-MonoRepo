@@ -1,6 +1,6 @@
 # PlusEduc — Plataforma de Gestão Pedagógica com Análise de Aprendizagem
 
-**Versão:** 1.0.0 (versão final, Sprint 12 — code freeze, tag `v1.0.0`) · **Grupo 08** · Fábrica de Software + Tópicos Avançados · Ciência da Computação, UNINASSAU · 2026.2
+**Versão:** 1.0.1 (versão final congelada na Sprint 12 como `v1.0.0`; `v1.0.1` com a correção S12-07) · **Grupo 08** · Fábrica de Software + Tópicos Avançados · Ciência da Computação, UNINASSAU · 2026.2
 
 O PlusEduc é um sistema web para escolas de educação básica (Ensino Fundamental e Médio, currículo alinhado à BNCC).
 Professores e administradores gerenciam turmas, alunos, atividades, notas e frequência e acompanham indicadores e
@@ -34,7 +34,7 @@ registros em informação de ação:
 | Backend (`PlusEduc-BE-Python`) | Python 3.12, FastAPI, Pydantic 2, PyMongo, PyJWT, bcrypt, ReportLab e openpyxl (exportações), PyOpenCL e NumPy (estatísticas) |
 | Banco de dados | MongoDB (local), banco `escola_db` |
 | Integrações opcionais | Google Gemini (geração de atividades, com alternativa determinística) e SMTP (código de recuperação de senha) |
-| Qualidade | pytest (193 testes), verificação de tipos e build do frontend e Selenium (regressão de navegação) |
+| Qualidade | pytest (194 testes), verificação de tipos e build do frontend e Selenium (regressão de navegação) |
 
 ## Requisitos para execução
 
@@ -137,7 +137,7 @@ Abra `http://localhost:5173`. Confira a API em `http://127.0.0.1:8080/health`.
 ### Testes
 
 ```powershell
-# backend: 193 testes (use um banco descartável para não tocar nos dados de demonstração)
+# backend: 194 testes (use um banco descartável para não tocar nos dados de demonstração)
 cd PlusEduc-BE-Python
 $env:MONGODB_DATABASE = "pluseduc_teste"
 .\.venv\Scripts\python.exe -m pytest -q

@@ -1,0 +1,188 @@
+{
+  "vozes": {"A": "pt-BR-AntonioNeural", "F": "pt-BR-FranciscaNeural"},
+  "horizontal": {
+    "largura": 1920, "altura": 1080, "velocidade": "+4%",
+    "cenas": [
+      {"id": "h01", "voz": "A", "secao": "",
+       "texto": "E se a escola soubesse, antes da prova, qual aluno está ficando para trás? E se, no mesmo clique, já tivesse a atividade certa para ajudá-lo?",
+       "tipo": "abertura", "linhas": ["E se a escola soubesse,", "antes da prova,", "quem está ficando para trás?"], "marca_em": 0.62},
+
+      {"id": "h02", "voz": "F", "secao": "01 · O problema",
+       "texto": "Hoje, notas e faltas ficam espalhadas em planilhas que só registram o que já aconteceu. A dificuldade do aluno aparece tarde, quase sempre na prova do bimestre. E montar um reforço sob medida, adaptado para quem tem dislexia ou baixa visão, toma horas que o professor não tem.",
+       "tipo": "cartoes", "titulo": "O acompanhamento pedagógico é manual e tardio",
+       "cartoes": [
+         {"icone": "📊", "titulo": "Dados espalhados", "texto": "Planilhas e cadernos que só registram o que já aconteceu", "em": 0.05},
+         {"icone": "⏰", "titulo": "Diagnóstico tardio", "texto": "A dificuldade aparece na prova do bimestre", "em": 0.36},
+         {"icone": "⌛", "titulo": "Reforço caro", "texto": "Horas para montar e adaptar cada atividade", "em": 0.62}
+       ]},
+
+      {"id": "h03", "voz": "A", "secao": "02 · A solução",
+       "texto": "O PlusEduc resolve isso. É uma plataforma de gestão pedagógica para o Ensino Fundamental e Médio, alinhada à BNCC, que junta três coisas: a gestão da turma num só lugar, o diagnóstico de cada aluno em tempo real, e inteligência artificial para criar o reforço em segundos.",
+       "tipo": "pilares", "titulo": "PlusEduc", "subtitulo": "Gestão pedagógica com análise de aprendizagem",
+       "cartoes": [
+         {"icone": "🏫", "titulo": "Gestão unificada", "texto": "Turmas, alunos, atividades, notas e frequência", "em": 0.5},
+         {"icone": "📈", "titulo": "Diagnóstico", "texto": "Indicadores reais e alunos em atenção", "em": 0.64},
+         {"icone": "✨", "titulo": "IA para o reforço", "texto": "Atividades geradas e adaptadas em segundos", "em": 0.78}
+       ]},
+
+      {"id": "h04", "voz": "F", "secao": "03 · Como funciona",
+       "texto": "O ciclo é simples. O sistema analisa notas, frequência e lacunas e recomenda o que reforçar. A inteligência artificial gera a atividade. O aluno responde no portal, as questões objetivas são corrigidas na hora, a nota vai para o boletim, e o painel já mostra o efeito.",
+       "tipo": "ciclo", "titulo": "Do dado à ação, em um ciclo",
+       "nos": [
+         {"icone": "🔎", "texto": "Diagnóstico", "em": 0.10},
+         {"icone": "💡", "texto": "Recomendação", "em": 0.22},
+         {"icone": "✨", "texto": "IA gera a atividade", "em": 0.36},
+         {"icone": "📱", "texto": "Aluno responde", "em": 0.50},
+         {"icone": "✅", "texto": "Correção automática", "em": 0.62},
+         {"icone": "📒", "texto": "Boletim", "em": 0.74},
+         {"icone": "📊", "texto": "Painel", "em": 0.86}
+       ]},
+
+      {"id": "h05", "voz": "F", "secao": "04 · O sistema · Dashboard",
+       "texto": "Vamos ver o sistema funcionando. Este é o painel do professor de Matemática: sessenta e cinco alunos em treze turmas. Média, frequência, taxa de entrega e, em destaque, os alunos em atenção, com média abaixo de seis ou frequência abaixo de setenta e cinco por cento. Tudo calculado a partir dos dados reais, com filtros por turma, disciplina e período.",
+       "tipo": "telas",
+       "vistas": [{"moldura": "navegador", "caixa": [160, 120, 1600, 781], "url": "pluseduc · /dashboard",
+         "sequencia": [{"img": "t02_dashboard_full.png", "de": 0,
+           "camera": [{"em": 0.0, "x": 952, "y": 464, "z": 1.0}, {"em": 0.18, "x": 1080, "y": 380, "z": 1.45},
+                      {"em": 0.42, "x": 1500, "y": 380, "z": 1.9}, {"em": 0.62, "x": 1480, "y": 1600, "z": 1.5},
+                      {"em": 0.84, "x": 952, "y": 700, "z": 1.0}, {"em": 1.0, "x": 952, "y": 650, "z": 1.0}]}],
+         "destaques": [
+           {"de": 0.14, "ate": 0.40, "ret": [285, 300, 1590, 125], "rotulo": "Indicadores calculados das notas reais"},
+           {"de": 0.40, "ate": 0.58, "ret": [1615, 302, 255, 120], "rotulo": "Alunos em atenção"},
+           {"de": 0.60, "ate": 0.80, "ret": [1092, 1400, 785, 510], "rotulo": "Quem precisa de ajuda agora"},
+           {"de": 0.84, "ate": 1.0, "ret": [285, 200, 1590, 85], "rotulo": "Filtros por turma, disciplina e período"}
+         ]}]},
+
+      {"id": "h06", "voz": "A", "secao": "04 · O sistema · Turmas",
+       "texto": "Em Turmas, cada turma tem a sua série, as matérias da BNCC daquela série e um professor por matéria. O professor vê só as turmas dele. O administrador, a escola inteira.",
+       "tipo": "telas",
+       "vistas": [{"moldura": "navegador", "caixa": [160, 120, 1600, 781], "url": "pluseduc · /turmas",
+         "sequencia": [
+           {"img": "t03_turmas.png", "de": 0, "camera": [{"em": 0, "x": 952, "y": 464, "z": 1.0}, {"em": 0.45, "x": 1150, "y": 420, "z": 1.25}]},
+           {"img": "t04_turma.png", "de": 0.45, "camera": [{"em": 0.45, "x": 952, "y": 464, "z": 1.0}, {"em": 1.0, "x": 1150, "y": 560, "z": 1.35}]}
+         ]}]},
+
+      {"id": "h07", "voz": "A", "secao": "05 · Inteligência artificial · Recomendação",
+       "texto": "Agora, o coração do PlusEduc. Na tela de geração, o professor escolhe a aluna Manuela. O sistema cruza a lacuna registrada, interpretação e resolução de problemas, com a média dela em Matemática, e mostra uma recomendação explicável: o que reforçar, em que dificuldade, e por quê. Com um clique, a recomendação preenche o formulário, e o professor ainda marca a adaptação para dislexia.",
+       "tipo": "telas",
+       "vistas": [{"moldura": "navegador", "caixa": [160, 120, 1600, 781], "url": "pluseduc · /gerar-atividade",
+         "sequencia": [
+           {"img": "t05_recomendacao.png", "de": 0, "camera": [{"em": 0, "x": 952, "y": 464, "z": 1.0}, {"em": 0.14, "x": 620, "y": 560, "z": 1.55}, {"em": 0.30, "x": 600, "y": 700, "z": 2.0}]},
+           {"img": "t06_aplicada.png", "de": 0.30, "camera": [{"em": 0.30, "x": 600, "y": 170, "z": 2.0}, {"em": 0.62, "x": 600, "y": 200, "z": 2.0}, {"em": 0.80, "x": 640, "y": 520, "z": 1.5}, {"em": 1.0, "x": 560, "y": 760, "z": 1.9}]}
+         ],
+         "destaques": [
+           {"de": 0.08, "ate": 0.28, "ret": [312, 585, 570, 55], "rotulo": "Aluna escolhida"},
+           {"de": 0.36, "ate": 0.62, "ret": [312, 20, 570, 282], "rotulo": "Recomendação explicável"},
+           {"de": 0.64, "ate": 0.82, "ret": [312, 320, 570, 380], "rotulo": "Formulário preenchido com 1 clique"},
+           {"de": 0.84, "ate": 1.0, "ret": [306, 755, 140, 45], "rotulo": "Adaptação: dislexia"}
+         ]}]},
+
+      {"id": "h08", "voz": "F", "secao": "05 · Inteligência artificial · Geração",
+       "texto": "Ao clicar em gerar, o Google Gemini recebe a matéria, o tópico, a série da turma, as dificuldades da aluna e a adaptação escolhida. Em poucos segundos, voltam as questões, com gabarito e um apoio pedagógico explicando cada resposta. O professor revisa, baixa o PDF adaptado e envia direto para a aluna.",
+       "tipo": "telas",
+       "vistas": [{"moldura": "navegador", "caixa": [160, 120, 1600, 781], "url": "pluseduc · /gerar-atividade",
+         "sequencia": [
+           {"img": "t06b_gerando.png", "de": 0, "camera": [{"em": 0, "x": 952, "y": 464, "z": 1.0}, {"em": 0.2, "x": 700, "y": 600, "z": 1.3}]},
+           {"img": "t07_gerada_full.png", "de": 0.2, "camera": [{"em": 0.2, "x": 1400, "y": 560, "z": 1.5}, {"em": 0.45, "x": 1400, "y": 760, "z": 1.6}, {"em": 0.62, "x": 1400, "y": 1350, "z": 1.5}, {"em": 0.85, "x": 1400, "y": 2100, "z": 1.5}, {"em": 1.0, "x": 1300, "y": 2240, "z": 1.5}]}
+         ],
+         "destaques": [
+           {"de": 0.22, "ate": 0.40, "ret": [985, 335, 830, 150], "rotulo": "Atividade gerada pelo Gemini"},
+           {"de": 0.42, "ate": 0.60, "ret": [1010, 890, 805, 75], "rotulo": "Apoio pedagógico em cada questão"},
+           {"de": 0.86, "ate": 1.0, "ret": [948, 2285, 444, 62], "rotulo": "PDF adaptado"}
+         ]}]},
+
+      {"id": "h09", "voz": "A", "secao": "05 · Inteligência artificial · Por dentro",
+       "texto": "Por trás da tela, o backend monta o pedido para o Gemini com todo o contexto pedagógico e confere a resposta antes de salvar. Sem internet, um gerador de reserva entra em ação e a tela avisa o professor. E para calcular as estatísticas de notas em lote, usamos OpenCL na placa de vídeo, com alternativa em Python.",
+       "tipo": "ia",
+       "entradas": ["Matéria e tópico", "Série da turma (BNCC)", "Lacunas da aluna", "Média e frequência", "Adaptação: dislexia"],
+       "saidas": ["Questões", "Gabarito", "Apoio pedagógico", "PDF adaptado"]},
+
+      {"id": "h10", "voz": "F", "secao": "06 · Portal do aluno",
+       "texto": "Do lado da Manuela, a atividade aparece no portal, no computador ou no celular. Ela responde, e o rascunho fica salvo se fechar a página. Ao enviar, a correção das objetivas é imediata, com a resposta certa indicada. O gabarito só aparece depois do envio.",
+       "tipo": "telas",
+       "vistas": [
+         {"moldura": "navegador", "caixa": [110, 170, 1180, 576], "url": "pluseduc · /aluno/atividades",
+          "sequencia": [
+            {"img": "t08_aluno_inicio.png", "de": 0, "camera": [{"em": 0, "x": 952, "y": 464, "z": 1.0}]},
+            {"img": "t10_respondendo_full.png", "de": 0.25, "camera": [{"em": 0.25, "x": 1000, "y": 500, "z": 1.3}, {"em": 0.6, "x": 1000, "y": 1300, "z": 1.3}]},
+            {"img": "t11_resultado_full.png", "de": 0.6, "camera": [{"em": 0.6, "x": 952, "y": 464, "z": 1.0}, {"em": 1.0, "x": 1000, "y": 500, "z": 1.25}]}
+          ]},
+         {"moldura": "celular", "caixa": [1380, 110, 400, 865],
+          "sequencia": [
+            {"img": "m03_aluno_inicio.png", "de": 0, "camera": [{"em": 0, "x": 585, "y": 1266, "z": 1.0}]},
+            {"img": "m04_atividade_corrigida_full.png", "de": 0.55, "camera": [{"em": 0.55, "x": 585, "y": 1266, "z": 1.0}, {"em": 1.0, "x": 585, "y": 2500, "z": 1.0}]}
+          ]}
+       ]},
+
+      {"id": "h11", "voz": "A", "secao": "07 · Correção e boletim",
+       "texto": "O professor acompanha quem já respondeu, corrige as questões discursivas com um comentário e lança as notas no boletim com um clique. Em Notas e Frequência, a média e a presença de cada aluno ficam lado a lado.",
+       "tipo": "telas",
+       "vistas": [{"moldura": "navegador", "caixa": [160, 120, 1600, 781], "url": "pluseduc · /atividades",
+         "sequencia": [
+           {"img": "t12_atividade.png", "de": 0, "camera": [{"em": 0, "x": 952, "y": 464, "z": 1.0}, {"em": 0.3, "x": 1100, "y": 400, "z": 1.3}]},
+           {"img": "t13_lancadas.png", "de": 0.3, "camera": [{"em": 0.3, "x": 1300, "y": 300, "z": 1.4}, {"em": 0.52, "x": 1400, "y": 250, "z": 1.6}]},
+           {"img": "t14_notas.png", "de": 0.55, "camera": [{"em": 0.55, "x": 952, "y": 464, "z": 1.0}, {"em": 1.0, "x": 1050, "y": 560, "z": 1.3}]}
+         ]}]},
+
+      {"id": "h12", "voz": "F", "secao": "08 · Relatórios e gestão",
+       "texto": "Os relatórios saem em Excel, PDF ou CSV, com os mesmos filtros da tela. E o administrador vê a escola inteira, aprova o cadastro de novos professores e acompanha o histórico de operações: quem alterou o quê, quando, com o antes e o depois.",
+       "tipo": "telas",
+       "vistas": [{"moldura": "navegador", "caixa": [160, 120, 1600, 781], "url": "pluseduc · /relatorios",
+         "sequencia": [
+           {"img": "t15_relatorios.png", "de": 0, "camera": [{"em": 0, "x": 952, "y": 464, "z": 1.0}, {"em": 0.3, "x": 1150, "y": 520, "z": 1.3}]},
+           {"img": "t17_admin_turmas.png", "de": 0.33, "camera": [{"em": 0.33, "x": 952, "y": 464, "z": 1.0}, {"em": 0.6, "x": 1100, "y": 350, "z": 1.25}]},
+           {"img": "t18_historico.png", "de": 0.62, "camera": [{"em": 0.62, "x": 952, "y": 464, "z": 1.0}, {"em": 1.0, "x": 1150, "y": 560, "z": 1.35}]}
+         ]}]},
+
+      {"id": "h13", "voz": "A", "secao": "09 · Arquitetura e tecnologias",
+       "texto": "Na arquitetura, a interface é feita em React com TypeScript, Vite e Tailwind. Ela conversa com uma API REST em Python, com FastAPI, que concentra as regras de negócio e a segurança: token de acesso curto, refresh token rotativo, perfis e limite de tentativas. Os dados ficam no MongoDB. A inteligência artificial vem do Google Gemini, e o processamento paralelo, do OpenCL.",
+       "tipo": "arquitetura"},
+
+      {"id": "h14", "voz": "F", "secao": "10 · Qualidade",
+       "texto": "E tudo isso testado: cem rotas documentadas no Swagger, cento e noventa e quatro testes automatizados no backend, cento e onze casos de regressão da API e cento e seis testes pela interface. A versão final está congelada e publicada no GitHub.",
+       "tipo": "numeros",
+       "numeros": [
+         {"valor": 100, "rotulo": "rotas da API documentadas", "em": 0.08},
+         {"valor": 194, "rotulo": "testes automatizados no backend", "em": 0.24},
+         {"valor": 111, "rotulo": "casos de regressão da API", "em": 0.46},
+         {"valor": 106, "rotulo": "testes pela interface", "em": 0.62}
+       ], "selo": "Versão 1.0 · publicada no GitHub", "selo_em": 0.8},
+
+      {"id": "h15", "voz": "F", "secao": "",
+       "texto": "O PlusEduc foi desenvolvido pelo Grupo 08, nas disciplinas de Fábrica de Software e Tópicos Avançados da UNINASSAU.",
+       "tipo": "equipe"},
+
+      {"id": "h16", "voz": "A", "secao": "",
+       "texto": "PlusEduc: dados que viram ação, antes da prova. Obrigado!",
+       "tipo": "fim", "frase": "Dados que viram ação, antes da prova."}
+    ]
+  },
+  "vertical": {
+    "largura": 1080, "altura": 1920, "velocidade": "+10%",
+    "cenas": [
+      {"id": "v01", "voz": "F", "texto": "Professor, você só descobre a dificuldade do aluno na prova?",
+       "tipo": "gancho", "linhas": ["Professor,", "você só descobre", "a dificuldade do aluno", "na prova? 😬"]},
+      {"id": "v02", "voz": "F", "texto": "Com o PlusEduc, o painel mostra quem precisa de ajuda antes disso.",
+       "tipo": "telas", "titulo": "Quem precisa de ajuda, antes da prova",
+       "vistas": [{"moldura": "celular", "caixa": [262, 400, 556, 1203],
+         "sequencia": [{"img": "m01_dashboard.png", "de": 0, "camera": [{"em": 0, "x": 585, "y": 1266, "z": 1.0}, {"em": 1, "x": 585, "y": 1700, "z": 1.0}]}]}]},
+      {"id": "v03", "voz": "F", "texto": "A inteligência artificial recomenda o reforço e cria a atividade em segundos, até adaptada para dislexia.",
+       "tipo": "telas", "titulo": "A IA cria o reforço em segundos ✨",
+       "vistas": [{"moldura": "navegador", "caixa": [40, 430, 1000, 1080], "url": "pluseduc · gerar com IA",
+         "sequencia": [
+           {"img": "t06_aplicada.png", "de": 0, "camera": [{"em": 0, "x": 600, "y": 170, "z": 3.0}, {"em": 0.35, "x": 600, "y": 200, "z": 3.0}]},
+           {"img": "t07_gerada_full.png", "de": 0.38, "camera": [{"em": 0.38, "x": 1390, "y": 560, "z": 2.1}, {"em": 1.0, "x": 1390, "y": 1050, "z": 2.1}]}
+         ]}]},
+      {"id": "v04", "voz": "F", "texto": "O aluno responde no celular e recebe a correção na hora.",
+       "tipo": "telas", "titulo": "Correção na hora ✅",
+       "vistas": [{"moldura": "celular", "caixa": [262, 400, 556, 1203],
+         "sequencia": [{"img": "m04_atividade_corrigida_full.png", "de": 0, "camera": [{"em": 0, "x": 585, "y": 1266, "z": 1.0}, {"em": 1, "x": 585, "y": 2300, "z": 1.0}]}]}]},
+      {"id": "v05", "voz": "F", "texto": "E o professor acompanha a evolução de cada um.",
+       "tipo": "telas", "titulo": "Evolução de cada aluno 📈",
+       "vistas": [{"moldura": "celular", "caixa": [262, 400, 556, 1203],
+         "sequencia": [{"img": "m06_desempenho.png", "de": 0, "camera": [{"em": 0, "x": 585, "y": 1266, "z": 1.0}, {"em": 1, "x": 585, "y": 1200, "z": 1.12}]}]}]},
+      {"id": "v06", "voz": "F", "texto": "PlusEduc. Dados que viram ação. Projeto do Grupo 08, da UNINASSAU.",
+       "tipo": "fim_vertical", "frase": "Dados que viram ação.", "marcacoes": ["@pryscillabgoncalves", "@antenorparnaiba"]}
+    ]
+  }
+}

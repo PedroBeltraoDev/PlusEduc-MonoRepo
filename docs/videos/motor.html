@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PlusEduc — motor dos vídeos</title>
+<style>
+  :root { --navy:#0A2463; --azul:#1E5AA8; --ciano:#4FC3F7; --verde:#4CAF50; --laranja:#FF9800; --amarelo:#FFD54F; }
+  html, body { margin:0; padding:0; background:#000; overflow:hidden; }
+  * { box-sizing:border-box; }
+  #stage { position:relative; overflow:hidden; font-family:"Segoe UI", "Segoe UI Variable", Arial, sans-serif; color:#fff; }
+  .layer { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; opacity:0; will-change:opacity, transform; }
+  .abs { position:absolute; }
+  .center { display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; }
+  .tag { position:absolute; left:56px; top:36px; padding:10px 22px; border-radius:999px; background:rgba(255,255,255,0.12);
+         border:1px solid rgba(255,255,255,0.25); font-size:24px; font-weight:600; letter-spacing:0.5px; backdrop-filter:blur(6px); }
+  .wm { position:absolute; right:48px; top:30px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:28px; opacity:0.9; }
+  .cap { position:absolute; left:50%; transform:translateX(-50%); text-align:center; white-space:nowrap; }
+  .cap span { display:inline-block; }
+  .bar { position:absolute; left:0; bottom:0; height:6px; background:linear-gradient(90deg, var(--ciano), var(--verde)); }
+  .card { position:absolute; background:rgba(255,255,255,0.97); color:#13254b; border-radius:28px; padding:36px 34px;
+          box-shadow:0 30px 60px rgba(0,0,0,0.25); }
+  .card .ic { font-size:72px; line-height:1; margin-bottom:18px; }
+  .card h3 { margin:0 0 12px; font-size:38px; color:var(--navy); }
+  .card p { margin:0; font-size:27px; line-height:1.35; color:#3a4a6b; }
+  .title { position:absolute; left:0; right:0; text-align:center; font-weight:800; }
+  .frame { position:absolute; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 40px 90px rgba(0,0,0,0.45); }
+  .frame .chrome { height:40px; background:#e9edf3; display:flex; align-items:center; gap:9px; padding:0 16px; }
+  .frame .dot { width:13px; height:13px; border-radius:50%; }
+  .frame .url { margin-left:18px; flex:1; max-width:560px; height:26px; border-radius:13px; background:#fff; color:#5b6b88;
+                font-size:15px; display:flex; align-items:center; padding:0 14px; }
+  .vp { position:absolute; overflow:hidden; background:#f4f6fb; }
+  .vp img { position:absolute; left:0; top:0; transform-origin:0 0; }
+  .phone { position:absolute; border-radius:56px; background:#0d1424; box-shadow:0 40px 90px rgba(0,0,0,0.5); }
+  .phone .vp { border-radius:42px; }
+  .phone .notch { position:absolute; left:50%; transform:translateX(-50%); width:34%; height:26px; background:#0d1424;
+                  border-radius:0 0 18px 18px; z-index:3; }
+  .hl { position:absolute; border:4px solid var(--ciano); border-radius:14px; box-shadow:0 0 0 9999px rgba(8,22,60,0.38), 0 0 30px rgba(79,195,247,0.9); }
+  .hl-label { position:absolute; white-space:nowrap; background:var(--ciano); color:#062048; font-weight:800; font-size:24px;
+              padding:8px 18px; border-radius:999px; box-shadow:0 8px 20px rgba(0,0,0,0.25); }
+  .chip { position:absolute; padding:16px 26px; border-radius:18px; background:rgba(255,255,255,0.96); color:var(--navy);
+          font-weight:700; font-size:28px; box-shadow:0 14px 30px rgba(0,0,0,0.25); white-space:nowrap; }
+  .layerbox { position:absolute; border-radius:26px; padding:22px 30px; background:rgba(255,255,255,0.96); color:var(--navy);
+              box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+  .layerbox h4 { margin:0 0 6px; font-size:24px; letter-spacing:1px; text-transform:uppercase; color:var(--azul); }
+  .layerbox div.t { font-size:38px; font-weight:800; }
+  .badge { position:absolute; padding:10px 18px; border-radius:999px; background:var(--ciano); color:#062048; font-weight:800;
+           font-size:22px; white-space:nowrap; }
+  .num { position:absolute; text-align:center; }
+  .num b { display:block; font-size:150px; line-height:1; font-weight:900; background:linear-gradient(180deg,#fff,#bfe9ff);
+           -webkit-background-clip:text; color:transparent; }
+  .num span { display:block; font-size:32px; margin-top:14px; color:#d8ecff; }
+  .member { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .avatar { width:150px; height:150px; border-radius:50%; background:linear-gradient(135deg, var(--ciano), var(--azul));
+            display:flex; align-items:center; justify-content:center; font-size:56px; font-weight:800; border:5px solid rgba(255,255,255,0.8); }
+  .member .n { margin-top:20px; font-size:30px; font-weight:800; max-width:520px; }
+  .member .r { margin-top:8px; font-size:24px; color:#cfe6ff; }
+  .pill { display:inline-block; padding:14px 28px; border-radius:999px; background:rgba(255,255,255,0.14);
+          border:2px solid rgba(255,255,255,0.35); font-weight:700; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="dados.js"></script>
+<script>
+const V = window.__VIDEO__;
+const W = V.largura, H = V.altura, VERT = H > W;
+const stage = document.getElementById("stage");
+stage.style.width = W + "px"; stage.style.height = H + "px";
+
+// ------------------------------------------------------------------ utilidades
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+function el(tag, cls, parent, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; (parent || stage).appendChild(e); return e; }
+function css(e, o) { for (const k in o) e.style[k] = o[k]; return e; }
+// revela por segundos locais: 0..1
+const rv = (lt, at, d = 0.6) => easeOut((lt - at) / d);
+function pop(e, k, dy = 40, blur = true) {
+  e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * dy}px) scale(${0.96 + 0.04 * k})`;
+  e.style.filter = blur ? `blur(${(1 - k) * 8}px)` : "";
+}
+
+const LOGO = (size, light) => `
+<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g class="lg-orb" style="transform-origin:60px 60px">
+  <circle cx="60" cy="60" r="55" stroke="#4FC3F7" stroke-width="1.5" stroke-dasharray="4 4" opacity="${light ? 0.9 : 0.4}"/>
+  <circle cx="60" cy="60" r="45" stroke="${light ? '#BFE9FF' : '#1E5AA8'}" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+ </g>
+ <g class="lg-gear" style="transform-origin:60px 60px">
+  <circle cx="60" cy="60" r="38" fill="#1E5AA8"/>
+  <rect x="57" y="20" width="6" height="8" fill="#1E5AA8" rx="1"/><rect x="57" y="92" width="6" height="8" fill="#1E5AA8" rx="1"/>
+  <rect x="20" y="57" width="8" height="6" fill="#1E5AA8" rx="1"/><rect x="92" y="57" width="8" height="6" fill="#1E5AA8" rx="1"/>
+  <rect x="30" y="30" width="7" height="7" fill="#1E5AA8" rx="1" transform="rotate(45 33.5 33.5)"/>
+  <rect x="83" y="30" width="7" height="7" fill="#1E5AA8" rx="1" transform="rotate(-45 86.5 33.5)"/>
+  <rect x="30" y="83" width="7" height="7" fill="#1E5AA8" rx="1" transform="rotate(-45 33.5 86.5)"/>
+  <rect x="83" y="83" width="7" height="7" fill="#1E5AA8" rx="1" transform="rotate(45 86.5 86.5)"/>
+ </g>
+ <ellipse cx="60" cy="60" rx="28" ry="28" fill="white"/>
+ <path d="M60 45 L60 75 M60 45 L45 48 L45 78 L60 75 M60 45 L75 48 L75 78 L60 75" stroke="#0A2463" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M50 52 L50 72 M54 53 L54 73" stroke="#1E5AA8" stroke-width="1" opacity="0.4"/>
+ <path d="M70 52 L70 72 M66 53 L66 73" stroke="#1E5AA8" stroke-width="1" opacity="0.4"/>
+ <circle cx="60" cy="60" r="5" fill="#0A2463"/>
+</svg>`;
+function spinLogo(root, t) {
+  root.querySelectorAll(".lg-orb").forEach(g => g.style.transform = `rotate(${t * 18}deg)`);
+  root.querySelectorAll(".lg-gear").forEach(g => g.style.transform = `rotate(${-t * 10}deg)`);
+}
+
+// ------------------------------------------------------------------ fundo
+const bg = el("div", "layer");
+const blobs = [0, 1, 2].map(i => css(el("div", "abs", bg), { width: (VERT ? 900 : 1100) + "px", height: (VERT ? 900 : 1100) + "px", borderRadius: "50%",
+  background: ["radial-gradient(circle, rgba(79,195,247,0.35), transparent 65%)", "radial-gradient(circle, rgba(76,175,80,0.22), transparent 65%)",
+               "radial-gradient(circle, rgba(30,90,168,0.55), transparent 65%)"][i] }));
+const grid = css(el("div", "layer", bg), { backgroundImage: "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+  backgroundSize: "80px 80px" });
+function drawBg(t) {
+  bg.style.background = `linear-gradient(${135 + Math.sin(t / 9) * 12}deg, #071a49 0%, #0A2463 45%, #163f86 100%)`;
+  blobs.forEach((b, i) => {
+    const x = W * (0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t / (7 + i * 3) + i * 2))) - 550;
+    const y = H * (0.2 + 0.6 * (0.5 + 0.5 * Math.cos(t / (9 + i * 2) + i))) - 550;
+    b.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  grid.style.backgroundPosition = `${(t * 6) % 80}px ${(t * 3) % 80}px`;
+}
+
+// ------------------------------------------------------------------ construtores de cena
+const B = {};
+
+B.abertura = (c, root) => {
+  const lines = c.linhas.map((l, i) => css(el("div", "title", root, l), { top: (H / 2 - 150 + i * 105) + "px", fontSize: "84px" }));
+  const logo = css(el("div", "abs center", root, LOGO(260, true) + `<div style="font-size:120px;font-weight:900;margin-top:10px;letter-spacing:-2px">PlusEduc</div><div style="font-size:36px;color:#cfe6ff;margin-top:6px">Soluções inteligentes para a educação</div>`), { inset: "0" });
+  return (lt, u) => {
+    const m = c.marca_em;
+    lines.forEach((e, i) => { const k = rv(u, 0.02 + i * 0.16, 0.12); const out = ease((u - m) / 0.08);
+      pop(e, k * (1 - out), 50); e.style.transform += ` translateY(${-out * 80}px)`; });
+    const k = rv(u, m + 0.10, 0.12); logo.style.opacity = k; logo.style.transform = `scale(${0.7 + 0.3 * back(k)})`;
+    spinLogo(logo, lt);
+  };
+};
+
+B.cartoes = (c, root) => {
+  const title = css(el("div", "title", root, c.titulo), { top: "150px", fontSize: "58px" });
+  const n = c.cartoes.length, cw = 500, gap = 60, x0 = (W - (n * cw + (n - 1) * gap)) / 2;
+  const cards = c.cartoes.map((k, i) => css(el("div", "card", root, `<div class="ic">${k.icone}</div><h3>${k.titulo}</h3><p>${k.texto}</p>`),
+    { left: (x0 + i * (cw + gap)) + "px", top: "340px", width: cw + "px", height: "420px" }));
+  return (lt, u) => {
+    pop(title, rv(lt, 0.1, 0.7));
+    cards.forEach((e, i) => {
+      const k = rv(u, c.cartoes[i].em, 0.07); const next = i + 1 < n ? c.cartoes[i + 1].em : 1.01;
+      const ativo = u >= c.cartoes[i].em && u < next;
+      e.style.opacity = k; e.style.transform = `translateY(${(1 - back(k)) * 120}px) scale(${ativo ? 1.04 : 1})`;
+      e.style.boxShadow = ativo ? "0 0 0 6px #4FC3F7, 0 40px 80px rgba(0,0,0,0.35)" : "0 30px 60px rgba(0,0,0,0.25)";
+    });
+  };
+};
+
+B.pilares = (c, root) => {
+  const head = css(el("div", "abs center", root, LOGO(170, true) + `<div style="font-size:96px;font-weight:900;letter-spacing:-2px">${c.titulo}</div><div style="font-size:36px;color:#cfe6ff">${c.subtitulo}</div>`),
+    { left: "0", right: "0", top: "120px" });
+  const n = c.cartoes.length, cw = 500, gap = 60, x0 = (W - (n * cw + (n - 1) * gap)) / 2;
+  const cards = c.cartoes.map((k, i) => css(el("div", "card", root, `<div class="ic">${k.icone}</div><h3>${k.titulo}</h3><p>${k.texto}</p>`),
+    { left: (x0 + i * (cw + gap)) + "px", top: "560px", width: cw + "px", height: "330px", padding: "30px 32px" }));
+  return (lt, u) => {
+    const k = rv(lt, 0.1, 0.9); head.style.opacity = k; head.style.transform = `translateY(${(1 - k) * 30}px) scale(${0.9 + 0.1 * back(k)})`;
+    spinLogo(head, lt);
+    cards.forEach((e, i) => { const q = rv(u, c.cartoes[i].em, 0.06); e.style.opacity = q; e.style.transform = `translateY(${(1 - back(q)) * 100}px)`; });
+  };
+};
+
+B.ciclo = (c, root) => {
+  const title = css(el("div", "title", root, c.titulo), { top: "130px", fontSize: "56px" });
+  const cx = W / 2, cy = 590, rx = 640, ry = 300, n = c.nos.length;
+  const pos = c.nos.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.style.position = "absolute"; root.appendChild(svg);
+  const arcs = pos.map((p, i) => {
+    const q = pos[(i + 1) % n];
+    const path = document.createElementNS(svgNS, "path");
+    const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, ox = (mx - cx) * 0.12, oy = (my - cy) * 0.12;
+    path.setAttribute("d", `M${p[0]},${p[1]} Q${mx + ox},${my + oy} ${q[0]},${q[1]}`);
+    path.setAttribute("stroke", "#4FC3F7"); path.setAttribute("stroke-width", "5"); path.setAttribute("fill", "none"); path.setAttribute("stroke-linecap", "round");
+    svg.appendChild(path); const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; return [path, L];
+  });
+  const dot = css(el("div", "abs", root), { width: "26px", height: "26px", borderRadius: "50%", background: "#FFD54F", boxShadow: "0 0 24px #FFD54F", opacity: 0 });
+  const center = css(el("div", "abs center", root, LOGO(150, true) + `<div style="font-size:44px;font-weight:900">PlusEduc</div>`), { left: (cx - 150) + "px", top: (cy - 130) + "px", width: "300px" });
+  const nodes = c.nos.map((k, i) => css(el("div", "chip", root, `<span style="font-size:40px;margin-right:12px">${k.icone}</span>${k.texto}`), { left: pos[i][0] + "px", top: pos[i][1] + "px" }));
+  return (lt, u) => {
+    pop(title, rv(lt, 0.1, 0.7));
+    center.style.opacity = rv(lt, 0.2, 0.8); spinLogo(center, lt);
+    nodes.forEach((e, i) => { const k = rv(u, c.nos[i].em, 0.05); e.style.opacity = k;
+      e.style.transform = `translate(-50%, -50%) scale(${0.5 + 0.5 * back(k)})`; });
+    arcs.forEach(([p, L], i) => { const a = c.nos[(i + 1) % n].em; const st = i + 1 < n ? a - 0.06 : 0.9; p.style.strokeDashoffset = L * (1 - ease((u - st) / 0.07)); });
+    const last = arcs[n - 1][0];
+    if (u > 0.92) { const k = ((lt * 0.35) % 1) * n; const i = Math.floor(k), f = k - i; const [p, L] = arcs[i % n]; const pt = p.getPointAtLength(L * f);
+      css(dot, { opacity: 1, left: (pt.x - 13) + "px", top: (pt.y - 13) + "px" }); } else dot.style.opacity = 0;
+  };
+};
+
+function camAt(cam, u) {
+  if (u <= cam[0].em) return cam[0];
+  for (let i = 0; i < cam.length - 1; i++) {
+    const a = cam[i], b = cam[i + 1];
+    if (u <= b.em) { const k = ease((u - a.em) / Math.max(1e-6, b.em - a.em)); return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z: lerp(a.z, b.z, k) }; }
+  }
+  return cam[cam.length - 1];
+}
+
+function buildView(v, root, sceneDur) {
+  const [bx, by, bw, bh] = v.caixa;
+  let host, vp, vw, vh;
+  if (v.moldura === "celular") {
+    const pad = Math.round(bw * 0.045);
+    host = css(el("div", "phone", root), { left: bx + "px", top: by + "px", width: bw + "px", height: bh + "px" });
+    css(el("div", "notch", host), { top: pad + "px" });
+    vw = bw - 2 * pad; vh = bh - 2 * pad;
+    vp = css(el("div", "vp", host), { left: pad + "px", top: pad + "px", width: vw + "px", height: vh + "px" });
+  } else {
+    host = css(el("div", "frame", root), { left: bx + "px", top: by + "px", width: bw + "px", height: (bh + 40) + "px" });
+    el("div", "chrome", host, `<span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="url">🔒 ${v.url || "pluseduc"}</span>`);
+    vw = bw; vh = bh;
+    vp = css(el("div", "vp", host), { left: "0", top: "40px", width: vw + "px", height: vh + "px" });
+  }
+  const imgs = v.sequencia.map(s => { const im = el("img", "", vp); im.src = "telas/" + s.img; return im; });
+  const hls = (v.destaques || []).map(d => [css(el("div", "hl", vp), { opacity: 0 }), css(el("div", "hl-label", vp, d.rotulo), { opacity: 0 })]);
+  function transformFor(i, u) {
+    const s = v.sequencia[i], im = imgs[i], iw = im.naturalWidth || 1, ih = im.naturalHeight || 1;
+    const c = camAt(s.camera, u), sc = vw / iw * c.z;
+    let tx = vw / 2 - c.x * sc, ty = vh / 2 - c.y * sc;
+    tx = clamp(tx, Math.min(0, vw - iw * sc), 0); ty = ih * sc <= vh ? 0 : clamp(ty, vh - ih * sc, 0);
+    return { tx, ty, sc };
+  }
+  return (lt, u) => {
+    const k = rv(lt, 0, 0.7); host.style.opacity = k; host.style.transform = `translateY(${(1 - k) * 40}px)`;
+    let active = 0; v.sequencia.forEach((s, i) => { if (u >= s.de) active = i; });
+    imgs.forEach((im, i) => {
+      const s = v.sequencia[i]; const startSec = s.de * sceneDur;
+      const fade = i === 0 ? 1 : clamp((lt - startSec) / 0.35);
+      const visible = i <= active && (i === active || lt < v.sequencia[i + 1].de * sceneDur + 0.35);
+      im.style.opacity = visible ? fade : 0; im.style.zIndex = i;
+      const { tx, ty, sc } = transformFor(i, u); im.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+    });
+    (v.destaques || []).forEach((d, j) => {
+      const [box, lab] = hls[j]; const a = clamp((u - d.de) / 0.03) * (1 - clamp((u - d.ate) / 0.03));
+      const { tx, ty, sc } = transformFor(active, u);
+      const [x, y, w, h] = d.ret, X = tx + x * sc, Y = ty + y * sc, Wd = w * sc, Hd = h * sc;
+      css(box, { opacity: a, left: (X - 6) + "px", top: (Y - 6) + "px", width: (Wd + 12) + "px", height: (Hd + 12) + "px", zIndex: 50 });
+      const above = Y - 64 > 8; const lx = clamp(X, 12, vw - 12 - lab.offsetWidth);
+      css(lab, { opacity: a, left: lx + "px", top: (above ? Y - 62 : Math.min(vh - 56, Y + Hd + 16)) + "px", zIndex: 51,
+                 transform: `scale(${0.8 + 0.2 * back(a)})` });
+    });
+  };
+}
+
+B.telas = (c, root) => {
+  let title = null;
+  if (c.titulo) title = css(el("div", "title", root, c.titulo), { top: VERT ? "170px" : "40px", fontSize: VERT ? "66px" : "50px", padding: "0 60px", lineHeight: 1.15 });
+  const views = c.vistas.map(v => buildView(v, root, c.dur));
+  return (lt, u) => { if (title) pop(title, rv(lt, 0.05, 0.6)); views.forEach(f => f(lt, u)); };
+};
+
+B.ia = (c, root) => {
+  const title = css(el("div", "title", root, "Por dentro da geração com IA"), { top: "120px", fontSize: "54px" });
+  const ins = c.entradas.map((t, i) => css(el("div", "chip", root, t), { left: "120px", top: (280 + i * 104) + "px" }));
+  const orb = css(el("div", "abs center", root, `<div style="font-size:30px;font-weight:700;opacity:.85">Google</div><div style="font-size:64px;font-weight:900">Gemini</div>`),
+    { left: (W / 2 - 170) + "px", top: "330px", width: "340px", height: "340px", borderRadius: "50%",
+      background: "radial-gradient(circle at 35% 30%, #8fd8ff, #1E5AA8 55%, #0A2463)", boxShadow: "0 0 80px rgba(79,195,247,0.8)" });
+  const outs = c.saidas.map((t, i) => css(el("div", "chip", root, "✔ " + t), { right: "140px", top: (320 + i * 104) + "px" }));
+  const svgNS = "http://www.w3.org/2000/svg";
+  const parts = [];
+  for (let i = 0; i < 18; i++) parts.push(css(el("div", "abs", root), { width: "14px", height: "14px", borderRadius: "50%", background: "#FFD54F", boxShadow: "0 0 14px #FFD54F", opacity: 0 }));
+  const fb = css(el("div", "chip", root, "🛟 Sem internet: gerador de reserva + aviso na tela"), { left: "50%", top: "800px", background: "#FFF3D6" });
+  const ocl = css(el("div", "chip", root, `⚡ OpenCL na GPU · estatísticas de notas em lote <span id="bars"></span>`), { left: "50%", top: "900px", background: "#E3F7E8" });
+  const barsHost = ocl.querySelector("#bars"); css(barsHost, { display: "inline-flex", gap: "6px", marginLeft: "16px", alignItems: "flex-end", height: "34px", verticalAlign: "middle" });
+  const bars = [0, 1, 2, 3, 4, 5].map(() => css(el("span", "", barsHost), { width: "10px", background: "#2E7D32", borderRadius: "3px", display: "inline-block" }));
+  return (lt, u) => {
+    pop(title, rv(lt, 0.1, 0.6));
+    ins.forEach((e, i) => { const k = rv(u, 0.02 + i * 0.045, 0.05); e.style.opacity = k; e.style.transform = `translateX(${(1 - back(k)) * -80}px)`; });
+    const ko = rv(u, 0.12, 0.08); orb.style.opacity = ko; orb.style.transform = `scale(${(0.6 + 0.4 * back(ko)) * (1 + 0.03 * Math.sin(lt * 4))})`;
+    outs.forEach((e, i) => { const k = rv(u, 0.26 + i * 0.05, 0.05); e.style.opacity = k; e.style.transform = `translateX(${(1 - back(k)) * 80}px)`; });
+    parts.forEach((p, j) => {
+      const on = u > 0.12 && u < 0.5; if (!on) { p.style.opacity = 0; return; }
+      const ph = ((lt * 0.6 + j / parts.length) % 1); const src = j % c.entradas.length, toOut = j % 2 === 1;
+      let x0, y0, x1, y1;
+      if (!toOut) { x0 = 120 + ins[src].offsetWidth; y0 = 280 + src * 104 + 32; x1 = W / 2; y1 = 500; }
+      else { const o = j % c.saidas.length; x0 = W / 2; y0 = 500; x1 = W - 140 - outs[o].offsetWidth; y1 = 320 + o * 104 + 32; }
+      css(p, { opacity: Math.sin(ph * Math.PI), left: (lerp(x0, x1, ph) - 7) + "px", top: (lerp(y0, y1, ph) - 7) + "px" });
+    });
+    const kf = rv(u, 0.44, 0.06); fb.style.opacity = kf; fb.style.transform = `translateX(-50%) translateY(${(1 - kf) * 30}px)`;
+    const kc = rv(u, 0.66, 0.06); ocl.style.opacity = kc; ocl.style.transform = `translateX(-50%) translateY(${(1 - kc) * 30}px)`;
+    bars.forEach((b, i) => b.style.height = (8 + 24 * (0.5 + 0.5 * Math.sin(lt * 6 + i * 0.9))) + "px");
+  };
+};
+
+B.arquitetura = (c, root) => {
+  const title = css(el("div", "title", root, "Arquitetura"), { top: "110px", fontSize: "54px" });
+  const L = (x, y, w, h, cap, t) => css(el("div", "layerbox", root, `<h4>${cap}</h4><div class="t">${t}</div>`), { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+  const ui = L(560, 220, 800, 130, "Interface", "React · TypeScript · Vite · Tailwind");
+  const api = L(560, 450, 800, 150, "API REST", "Python · FastAPI · Pydantic");
+  const db = L(660, 760, 600, 120, "Banco de dados", "MongoDB");
+  const gem = L(1450, 450, 360, 150, "IA", "Google Gemini");
+  const ocl = L(110, 450, 360, 150, "Processamento", "OpenCL · GPU");
+  const row = css(el("div", "abs", root), { left: "0", right: "0", top: "628px", display: "flex", justifyContent: "center", gap: "18px" });
+  const badges = ["Token de acesso curto", "Refresh token rotativo", "Perfis por papel", "Limite de tentativas"].map(t =>
+    css(el("div", "badge", row, "🔒 " + t), { position: "static", fontSize: "22px" }));
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.style.position = "absolute"; svg.style.left = 0; svg.style.top = 0; root.insertBefore(svg, root.firstChild);
+  const line = (x1, y1, x2, y2) => { const p = document.createElementNS(svgNS, "line"); p.setAttribute("x1", x1); p.setAttribute("y1", y1); p.setAttribute("x2", x2); p.setAttribute("y2", y2);
+    p.setAttribute("stroke", "#4FC3F7"); p.setAttribute("stroke-width", "6"); p.setAttribute("stroke-dasharray", "14 10"); svg.appendChild(p); return p; };
+  const l1 = line(960, 350, 960, 450), l2 = line(960, 600, 960, 760), l3 = line(1360, 525, 1450, 525), l4 = line(470, 525, 560, 525);
+  const order = [[ui, 0.04], [l1, 0.16], [api, 0.18], [badges[0], 0.34], [badges[1], 0.39], [badges[2], 0.45], [badges[3], 0.5], [l2, 0.58], [db, 0.6], [l3, 0.7], [gem, 0.72], [l4, 0.84], [ocl, 0.86]];
+  return (lt, u) => {
+    pop(title, rv(lt, 0.1, 0.6));
+    order.forEach(([e, at]) => { const k = rv(u, at, 0.05); e.style.opacity = k;
+      if (e.tagName !== "line") e.style.transform = `translateY(${(1 - back(k)) * 30}px) scale(${0.9 + 0.1 * k})`; else e.setAttribute("stroke-dashoffset", -lt * 30); });
+  };
+};
+
+B.numeros = (c, root) => {
+  const title = css(el("div", "title", root, "Qualidade comprovada"), { top: "120px", fontSize: "54px" });
+  const nums = c.numeros.map((n, i) => css(el("div", "num", root, `<b>0</b><span>${n.rotulo}</span>`), { left: (110 + i * 430) + "px", top: "330px", width: "400px" }));
+  const selo = css(el("div", "abs center", root, `<span class="pill" style="font-size:38px">✅ ${c.selo}</span>`), { left: "0", right: "0", top: "760px" });
+  return (lt, u) => {
+    pop(title, rv(lt, 0.1, 0.6));
+    nums.forEach((e, i) => { const n = c.numeros[i]; const k = rv(u, n.em, 0.05); e.style.opacity = k; e.style.transform = `scale(${0.7 + 0.3 * back(k)})`;
+      const st = n.em * c.dur; e.querySelector("b").textContent = Math.round(n.valor * easeOut((lt - st) / 1.4)); });
+    const k = rv(u, c.selo_em, 0.06); selo.style.opacity = k; selo.style.transform = `scale(${0.8 + 0.2 * back(k)})`;
+  };
+};
+
+B.equipe = (c, root) => {
+  const head = css(el("div", "title", root, `Grupo 08 · <span style="color:#4FC3F7">PlusEduc</span>`), { top: "130px", fontSize: "64px" });
+  const sub = css(el("div", "title", root, "Fábrica de Software + Tópicos Avançados · Ciência da Computação · UNINASSAU · 2026"), { top: "230px", fontSize: "30px", fontWeight: "500", color: "#cfe6ff" });
+  const ms = [["PB", "Pedro Antônio Silva Pedroso Beltrão", "Scrum Master · backend e frontend"],
+              ["AF", "André Marcílio da Silva Ferreira", "UI/UX · testes · documentação"],
+              ["EL", "Evandro Albuquerque do Rêgo Lima", "UI/UX · testes · documentação"]]
+    .map((m, i) => css(el("div", "member", root, `<div class="avatar">${m[0]}</div><div class="n">${m[1]}</div><div class="r">${m[2]}</div>`), { left: (180 + i * 560) + "px", top: "380px", width: "440px" }));
+  const repo = css(el("div", "title", root, `<span class="pill" style="font-size:30px">github.com/PedroBeltraoDev/PlusEduc-MonoRepo</span>`), { top: "800px" });
+  return (lt, u) => {
+    pop(head, rv(lt, 0.05, 0.6)); pop(sub, rv(lt, 0.4, 0.6));
+    ms.forEach((e, i) => pop(e, rv(lt, 0.8 + i * 0.35, 0.6), 60));
+    pop(repo, rv(lt, 2.2, 0.6));
+  };
+};
+
+B.fim = (c, root) => {
+  const box = css(el("div", "abs center", root, LOGO(230, true) + `<div style="font-size:120px;font-weight:900;letter-spacing:-2px">PlusEduc</div><div style="font-size:44px;color:#cfe6ff;margin-top:8px">${c.frase}</div><div style="margin-top:46px"><span class="pill" style="font-size:28px">v1.0.0 · Grupo 08 · UNINASSAU</span></div>`), { inset: "0" });
+  const black = css(el("div", "layer", root), { background: "#000", opacity: 0 });
+  return (lt, u) => { const k = rv(lt, 0.05, 0.9); box.style.opacity = k; box.style.transform = `scale(${0.85 + 0.15 * back(k)})`; spinLogo(box, lt);
+    black.style.opacity = clamp((u - 0.86) / 0.14); };
+};
+
+B.gancho = (c, root) => {
+  const lines = c.linhas.map((l, i) => css(el("div", "title", root, l), { top: (560 + i * 150) + "px", fontSize: i === 0 ? "92px" : "84px", padding: "0 50px", lineHeight: 1.05 }));
+  return (lt, u) => lines.forEach((e, i) => { const k = rv(u, i * 0.18, 0.12); e.style.opacity = k;
+    e.style.transform = `translateY(${(1 - back(k)) * 80}px) scale(${1 + 0.02 * Math.sin(lt * 5 + i)})`;
+    e.style.color = i === lines.length - 1 ? "#FFD54F" : "#fff"; });
+};
+
+B.fim_vertical = (c, root) => {
+  const box = css(el("div", "abs center", root, LOGO(300, true) + `<div style="font-size:130px;font-weight:900;letter-spacing:-2px">PlusEduc</div><div style="font-size:54px;color:#cfe6ff;margin:10px 60px 0">${c.frase}</div><div style="font-size:40px;margin-top:40px">Grupo 08 · UNINASSAU</div>`
+    + `<div style="margin-top:50px;display:flex;flex-direction:column;gap:22px;align-items:center">${c.marcacoes.map(m => `<span class="pill" style="font-size:40px">${m}</span>`).join("")}</div>`), { inset: "0", paddingBottom: "260px" });
+  return (lt, u) => { const k = rv(lt, 0.05, 0.8); box.style.opacity = k; box.style.transform = `scale(${0.85 + 0.15 * back(k)})`; spinLogo(box, lt); };
+};
+
+// ------------------------------------------------------------------ montagem
+const scenesLayer = el("div", "layer");
+const tag = css(el("div", "tag"), { opacity: 0 });
+const wm = el("div", "wm", null, LOGO(46, true) + "PlusEduc"); if (VERT) css(wm, { right: "50%", transform: "translateX(50%)", top: "60px", fontSize: "34px" });
+const cap = el("div", "cap"); const bar = el("div", "bar");
+if (VERT) css(cap, { top: "1640px", fontSize: "58px", fontWeight: "900", lineHeight: 1.15, textShadow: "0 4px 0 #0A2463, 0 0 18px rgba(0,0,0,0.6)", whiteSpace: "normal", width: "960px" });
+else css(cap, { bottom: "26px", fontSize: "32px", fontWeight: "600", padding: "10px 26px", borderRadius: "14px", background: "rgba(6,18,48,0.72)" });
+
+const updaters = V.cenas.map(c => {
+  const root = el("div", "scene", scenesLayer);
+  const fn = B[c.tipo](c, root);
+  return { c, root, fn };
+});
+
+// legendas em blocos curtos
+const blocos = [];
+V.cenas.forEach(c => {
+  if (VERT && ["gancho", "fim_vertical"].includes(c.tipo)) return;  // o texto grande da cena já é a legenda
+  let atual = []; const max = VERT ? 3 : 9;
+  c.palavras.forEach((w, i) => {
+    atual.push(w);
+    const fimFrase = /[.?!]$/.test(w.p) || (/[,:;]$/.test(w.p) && atual.length >= (VERT ? 2 : 4));
+    if (atual.length >= max || fimFrase || i === c.palavras.length - 1) { blocos.push({ i: c.inicio_audio + atual[0].i, f: c.inicio_audio + atual[atual.length - 1].f, w: atual.map(x => ({ p: x.p, i: c.inicio_audio + x.i })) }); atual = []; }
+  });
+});
+
+window.renderAt = function (t) {
+  drawBg(t);
+  let secao = "", secK = 0;
+  updaters.forEach(({ c, root, fn }) => {
+    const a = c.inicio, b = c.inicio + c.dur, X = 0.4;
+    const vis = clamp((t - (a - X)) / X) * (1 - clamp((t - b) / X));
+    root.style.opacity = vis; root.style.display = vis > 0 ? "block" : "none";
+    if (vis > 0) { const lt = t - a; fn(lt, clamp(lt / c.dur)); }
+    if (t >= a && t < b) { secao = c.secao || ""; secK = clamp((t - a) / 0.5) * (1 - clamp((t - b + 0.4) / 0.4)); }
+  });
+  tag.textContent = secao; tag.style.opacity = secao ? secK : 0;
+  const demo = updaters.some(({ c }) => t >= c.inicio && t < c.inicio + c.dur && !["abertura", "pilares", "fim", "fim_vertical", "equipe", "ciclo"].includes(c.tipo));
+  wm.style.opacity = VERT ? (t > V.cenas[0].inicio + V.cenas[0].dur && t < V.cenas[V.cenas.length - 1].inicio ? 0.95 : 0) : (demo ? 0.9 : 0);
+  const blk = blocos.find(b => t >= b.i - 0.05 && t <= b.f + 0.3);
+  if (blk) {
+    cap.style.opacity = 1;
+    cap.innerHTML = blk.w.map(w => `<span style="${VERT && t >= w.i ? "color:#FFD54F" : ""}">${w.p}</span>`).join(" ");
+  } else cap.style.opacity = 0;
+  bar.style.width = (W * clamp(t / V.total)) + "px";
+};
+window.__ready = Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = r; im.onerror = r; })))
+  .then(() => document.fonts.ready).then(() => true);
+</script>
+</body>
+</html>
