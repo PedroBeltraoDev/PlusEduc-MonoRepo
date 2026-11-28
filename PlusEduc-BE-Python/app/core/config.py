@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "PlusEduc API"
-    app_version: str = "1.0.0-rc.1"
+    app_version: str = "1.0.0"
     app_env: str = "development"
     log_level: str = "INFO"
 

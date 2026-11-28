@@ -1,4 +1,4 @@
-# API do PlusEduc — referência (versão 1.0.0-rc.1)
+# API do PlusEduc — referência (versão 1.0.0)
 
 > Documento gerado por `PlusEduc-BE-Python/scripts/export_api_docs.py` a partir do esquema OpenAPI do backend. Não edite à mão: altere os routers, os schemas ou `app/api/openapi_docs.py` e gere de novo.
 
@@ -2156,6 +2156,7 @@ Cadastro público de professor aguardando aprovação do ADMIN.
 | `classId` | texto (ou nulo) | não |  |
 | `className` | texto (ou nulo) | não |  |
 | `active` | booleano (ou nulo) | não |  |
+| `hasPortalAccess` | booleano | não | padrão: `False` |
 | `createdAt` | texto (date-time) (ou nulo) | não |  |
 | `updatedAt` | texto (date-time) (ou nulo) | não |  |
 
