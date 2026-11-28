@@ -1,4 +1,4 @@
-# API do PlusEduc — referência (versão 1.0.0)
+# API do PlusEduc — referência (versão 1.0.1)
 
 > Documento gerado por `PlusEduc-BE-Python/scripts/export_api_docs.py` a partir do esquema OpenAPI do backend. Não edite à mão: altere os routers, os schemas ou `app/api/openapi_docs.py` e gere de novo.
 
