@@ -143,6 +143,17 @@ def test_learning_gap_text_is_included_in_generation_prompt():
     assert "Português - Leitura" in prompt
 
 
+def test_generation_prompt_carries_the_classroom_grade_and_forbids_latex():
+    """Sprint 12 (S12-03): sem a série o Gemini gerava trigonometria e matrizes para o 7º ano, com fórmulas em LaTeX."""
+    prompt = GeminiService.build_prompt(GeminiGenerationRequest(
+        "Matemática", "Frações", "DIFICIL", 2, "MISTA", grade_level="7º Ano do Ensino Fundamental"))
+    assert "Série dos alunos: 7º Ano do Ensino Fundamental." in prompt
+    assert "não use conteúdos de séries posteriores" in prompt
+    assert "não use LaTeX" in prompt
+    sem_serie = GeminiService.build_prompt(GeminiGenerationRequest("Matemática", "Frações", "MEDIO", 1, "DISCURSIVA"))
+    assert "Série dos alunos" not in sem_serie
+
+
 def test_generate_activity_uses_deterministic_fallback_without_key(ai_pdf_real_context):
     client, db, classroom_id, _ = ai_pdf_real_context
     response = client.post("/api/activities/generate", json={
