@@ -1,0 +1,24 @@
+{
+  "name": "pluseduc-cinematic",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PlusEduc — Cinematic Product Presentation (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render PlusEducCinematic out/PlusEduc_Cinematic_Presentation_1080p.mp4",
+    "render:4k": "remotion render PlusEducCinematic4K out/PlusEduc_Cinematic_Presentation_4K.mp4",
+    "still": "remotion still",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/shapes": "4.0.548",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,5 @@
+remotion/node_modules/
+remotion/out/
+remotion/public/audio/*.wav
+*.mp4
+__pycache__/

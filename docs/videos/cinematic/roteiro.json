@@ -1,0 +1,273 @@
+{
+ "titulo": "PlusEduc — Cinematic Product Presentation",
+ "duracao": 240,
+ "fps": 60,
+ "voz": {
+  "modelo": "Chatterbox Multilingual (Resemble AI, licença MIT), pt",
+  "referencia": "voz sintética original: Kokoro pm_alex (Apache-2.0) lida mais devagar e transposta -3,5 semitons; nenhuma voz real foi clonada",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.3
+ },
+ "pronuncia": {
+  "PlusEduc": "Plâs Éduc",
+  "UNINASSAU": "Uninassáu",
+  "TypeScript": "Taipiscript",
+  "React": "Riéct",
+  "FastAPI": "Fést a pê i",
+  "API REST": "a pê i rést",
+  "MongoDB": "Mongo dê bê",
+  "Google Gemini": "Gúgol Jêmini",
+  "OpenCL": "Ópen cê éle",
+  "Electron": "Eléctron",
+  "Ultra Motion": "Ultra Môuchon",
+  "GPU": "gê pê u",
+  "CPUs": "cê pê us",
+  "PDF": "pê dê éfe",
+  "CSV": "cê ésse vê",
+  "Excel": "Écsel",
+  "backend": "béquend",
+  "kernel": "kérnel",
+  "desktop": "désktop",
+  " IA": " i á"
+ },
+ "cenas": [
+  {
+   "id": "c01",
+   "inicio": 0,
+   "fim": 15,
+   "entrada": 3.6,
+   "titulo": "Abertura e equipe",
+   "falas": [
+    {
+     "texto": "Grupo oito. Ciência da Computação, UNINASSAU.",
+     "pausa": 0.55
+    },
+    {
+     "texto": "Nas disciplinas de Fábrica de Software e Tópicos Avançados, apresentamos o PlusEduc.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "inicio": 15,
+   "fim": 35,
+   "entrada": 0.5,
+   "titulo": "Problema e solução",
+   "falas": [
+    {
+     "texto": "Cada aluno aprende de uma forma diferente.",
+     "pausa": 0.5
+    },
+    {
+     "texto": "Mas identificar dificuldades, acompanhar resultados e transformar informações em decisões nem sempre é simples.",
+     "pausa": 0.45
+    },
+    {
+     "texto": "Foi para mudar isso que desenvolvemos o PlusEduc: a gestão pedagógica, num só lugar.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "inicio": 35,
+   "fim": 60,
+   "entrada": 0.6,
+   "titulo": "Arquitetura e tecnologias",
+   "falas": [
+    {
+     "texto": "Por dentro, a interface em React e TypeScript conversa com uma API REST em Python, feita com FastAPI, que concentra as regras de negócio e a segurança.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "Os dados ficam no MongoDB.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "O Google Gemini gera atividades, e o OpenCL calcula estatísticas em paralelo.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "O Electron leva tudo ao desktop, e o Ultra Motion dá fluidez à interface.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "inicio": 60,
+   "fim": 90,
+   "entrada": 0.6,
+   "titulo": "Gestão pedagógica",
+   "falas": [
+    {
+     "texto": "Este é o painel da professora Helena.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "Média, frequência e entregas, calculadas a partir dos lançamentos reais.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "Em destaque, os alunos em atenção: média abaixo de seis, ou frequência abaixo de setenta e cinco por cento.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "Filtros por turma, disciplina e período.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "Em Turmas, alunos e professores são cadastrados, cada série recebe as suas matérias, e notas e frequência ficam lado a lado.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "inicio": 90,
+   "fim": 135,
+   "entrada": 0.6,
+   "titulo": "Inteligência artificial",
+   "falas": [
+    {
+     "texto": "Agora, o coração do PlusEduc.",
+     "pausa": 0.5
+    },
+    {
+     "texto": "Primeiro, o sistema analisa notas, frequência e lacunas da aluna Laura.",
+     "pausa": 0.3
+    },
+    {
+     "texto": "Uma regra explicável calcula a prioridade e recomenda reforçar frações equivalentes, mostrando o porquê.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "Isso é cálculo, não inteligência artificial.",
+     "pausa": 0.5
+    },
+    {
+     "texto": "Um clique preenche o formulário, e a professora marca a adaptação para dislexia.",
+     "pausa": 0.45
+    },
+    {
+     "texto": "Aí entra a IA: o backend monta o pedido ao Google Gemini, com série, tópico, dificuldades e adaptações, e valida a resposta.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "Sem chave ou sem conexão, um gerador de reserva assume, como nesta gravação, e a tela avisa.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "A professora revisa e envia direto para a aluna.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "inicio": 135,
+   "fim": 160,
+   "entrada": 0.6,
+   "titulo": "Portal do aluno",
+   "falas": [
+    {
+     "texto": "Do outro lado, Laura recebe a atividade no portal, no computador ou no celular.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "Ela responde e, ao enviar, as questões objetivas são corrigidas na hora.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "As discursivas seguem para a professora, que corrige com um comentário e lança a nota no boletim.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "Laura acompanha suas notas e o seu desempenho.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "inicio": 160,
+   "fim": 180,
+   "entrada": 0.6,
+   "titulo": "Relatórios, administração e segurança",
+   "falas": [
+    {
+     "texto": "Boletins e relatórios saem em PDF, Excel ou CSV, com os mesmos filtros da tela.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "Cada perfil vê apenas o que deve.",
+     "pausa": 0.35
+    },
+    {
+     "texto": "O administrador aprova novos professores, e o histórico registra cada operação: quem, quando, o antes e o depois.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "inicio": 180,
+   "fim": 210,
+   "entrada": 0.6,
+   "titulo": "OpenCL, processamento e otimização",
+   "falas": [
+    {
+     "texto": "OpenCL é um padrão aberto para executar o mesmo cálculo em paralelo, na GPU ou em CPUs compatíveis.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "No PlusEduc, um kernel processa milhares de notas de uma vez: cada grupo de trabalho calcula a média e a frequência de um aluno.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "Abaixo de cinquenta mil registros, ou sem dispositivo, o mesmo cálculo segue em Python.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "O ganho medido foi de um vírgula dois vezes, com um milhão de registros.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "inicio": 210,
+   "fim": 230,
+   "entrada": 0.6,
+   "titulo": "Resultados e diferenciais",
+   "falas": [
+    {
+     "texto": "O resultado: gestão centralizada, professor e aluno conectados, atividades personalizadas, correção automática e rastreabilidade.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "Cem rotas documentadas e cento e noventa e quatro testes automatizados.",
+     "pausa": 0.4
+    },
+    {
+     "texto": "Predição de risco e grupos de reforço otimizados são os próximos passos.",
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "inicio": 230,
+   "fim": 240,
+   "entrada": 0.4,
+   "titulo": "Encerramento",
+   "falas": [
+    {
+     "texto": "Transformando dados em conhecimento, conhecimento em decisões, e decisões em novas oportunidades de aprendizagem.",
+     "pausa": 0.0
+    }
+   ]
+  }
+ ]
+}
