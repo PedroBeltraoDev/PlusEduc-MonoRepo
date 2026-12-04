@@ -10,15 +10,15 @@
     {
      "cena": "c01",
      "i": 1,
-     "inicio": 3.6,
-     "fim": 6.933,
+     "inicio": 4.0,
+     "fim": 8.24,
      "texto": "Grupo oito. Ciência da Computação, UNINASSAU."
     },
     {
      "cena": "c01",
      "i": 2,
-     "inicio": 7.483,
-     "fim": 13.706,
+     "inicio": 8.79,
+     "fim": 14.126,
      "texto": "Nas disciplinas de Fábrica de Software e Tópicos Avançados, apresentamos o PlusEduc."
     }
    ]
@@ -33,21 +33,21 @@
      "cena": "c02",
      "i": 1,
      "inicio": 15.5,
-     "fim": 18.611,
+     "fim": 18.031,
      "texto": "Cada aluno aprende de uma forma diferente."
     },
     {
      "cena": "c02",
      "i": 2,
-     "inicio": 19.111,
-     "fim": 27.333,
+     "inicio": 18.531,
+     "fim": 25.819,
      "texto": "Mas identificar dificuldades, acompanhar resultados e transformar informações em decisões nem sempre é simples."
     },
     {
      "cena": "c02",
      "i": 3,
-     "inicio": 27.783,
-     "fim": 34.006,
+     "inicio": 26.269,
+     "fim": 33.026,
      "texto": "Foi para mudar isso que desenvolvemos o PlusEduc: a gestão pedagógica, num só lugar."
     }
    ]
@@ -62,27 +62,27 @@
      "cena": "c03",
      "i": 1,
      "inicio": 35.6,
-     "fim": 46.152,
+     "fim": 47.117,
      "texto": "Por dentro, a interface em React e TypeScript conversa com uma API REST em Python, feita com FastAPI, que concentra as regras de negócio e a segurança."
     },
     {
      "cena": "c03",
      "i": 2,
-     "inicio": 46.552,
-     "fim": 48.368,
+     "inicio": 47.517,
+     "fim": 49.177,
      "texto": "Os dados ficam no MongoDB."
     },
     {
      "cena": "c03",
      "i": 3,
-     "inicio": 48.768,
-     "fim": 54.149,
+     "inicio": 49.577,
+     "fim": 54.772,
      "texto": "O Google Gemini gera atividades, e o OpenCL calcula estatísticas em paralelo."
     },
     {
      "cena": "c03",
      "i": 4,
-     "inicio": 54.549,
+     "inicio": 55.172,
      "fim": 59.65,
      "texto": "O Electron leva tudo ao desktop, e o Ultra Motion dá fluidez à interface."
     }
@@ -98,34 +98,34 @@
      "cena": "c04",
      "i": 1,
      "inicio": 60.6,
-     "fim": 63.287,
+     "fim": 63.701,
      "texto": "Este é o painel da professora Helena."
     },
     {
      "cena": "c04",
      "i": 2,
-     "inicio": 63.637,
-     "fim": 68.867,
+     "inicio": 64.051,
+     "fim": 68.668,
      "texto": "Média, frequência e entregas, calculadas a partir dos lançamentos reais."
     },
     {
      "cena": "c04",
      "i": 3,
-     "inicio": 69.217,
-     "fim": 76.988,
-     "texto": "Em destaque, os alunos em atenção: média abaixo de seis, ou frequência abaixo de setenta e cinco por cento."
+     "inicio": 69.018,
+     "fim": 77.711,
+     "texto": "Em destaque, os alunos em atenção: média abaixo de seis pontos, ou frequência abaixo de setenta e cinco por cento."
     },
     {
      "cena": "c04",
      "i": 4,
-     "inicio": 77.338,
-     "fim": 80.244,
+     "inicio": 78.061,
+     "fim": 81.258,
      "texto": "Filtros por turma, disciplina e período."
     },
     {
      "cena": "c04",
      "i": 5,
-     "inicio": 80.644,
+     "inicio": 81.658,
      "fim": 89.65,
      "texto": "Em Turmas, alunos e professores são cadastrados, cada série recebe as suas matérias, e notas e frequência ficam lado a lado."
     }
@@ -141,56 +141,56 @@
      "cena": "c05",
      "i": 1,
      "inicio": 90.6,
-     "fim": 92.621,
+     "fim": 92.832,
      "texto": "Agora, o coração do PlusEduc."
     },
     {
      "cena": "c05",
      "i": 2,
-     "inicio": 93.121,
-     "fim": 98.068,
+     "inicio": 93.332,
+     "fim": 100.239,
      "texto": "Primeiro, o sistema analisa notas, frequência e lacunas da aluna Laura."
     },
     {
      "cena": "c05",
      "i": 3,
-     "inicio": 98.368,
-     "fim": 105.615,
+     "inicio": 100.539,
+     "fim": 106.944,
      "texto": "Uma regra explicável calcula a prioridade e recomenda reforçar frações equivalentes, mostrando o porquê."
     },
     {
      "cena": "c05",
      "i": 4,
-     "inicio": 105.965,
-     "fim": 109.03,
+     "inicio": 107.294,
+     "fim": 110.409,
      "texto": "Isso é cálculo, não inteligência artificial."
     },
     {
      "cena": "c05",
      "i": 5,
-     "inicio": 109.53,
-     "fim": 115.105,
+     "inicio": 110.909,
+     "fim": 115.528,
      "texto": "Um clique preenche o formulário, e a professora marca a adaptação para dislexia."
     },
     {
      "cena": "c05",
      "i": 6,
-     "inicio": 115.555,
-     "fim": 124.195,
+     "inicio": 115.978,
+     "fim": 124.181,
      "texto": "Aí entra a IA: o backend monta o pedido ao Google Gemini, com série, tópico, dificuldades e adaptações, e valida a resposta."
     },
     {
      "cena": "c05",
      "i": 7,
-     "inicio": 124.545,
-     "fim": 130.955,
+     "inicio": 124.531,
+     "fim": 130.878,
      "texto": "Sem chave ou sem conexão, um gerador de reserva assume, como nesta gravação, e a tela avisa."
     },
     {
      "cena": "c05",
      "i": 8,
-     "inicio": 131.305,
-     "fim": 134.65,
+     "inicio": 131.228,
+     "fim": 134.279,
      "texto": "A professora revisa e envia direto para a aluna."
     }
    ]
@@ -205,28 +205,28 @@
      "cena": "c06",
      "i": 1,
      "inicio": 135.6,
-     "fim": 141.452,
+     "fim": 142.075,
      "texto": "Do outro lado, Laura recebe a atividade no portal, no computador ou no celular."
     },
     {
      "cena": "c06",
      "i": 2,
-     "inicio": 141.802,
-     "fim": 147.135,
+     "inicio": 142.425,
+     "fim": 146.449,
      "texto": "Ela responde e, ao enviar, as questões objetivas são corrigidas na hora."
     },
     {
      "cena": "c06",
      "i": 3,
-     "inicio": 147.485,
-     "fim": 154.67,
+     "inicio": 146.799,
+     "fim": 153.348,
      "texto": "As discursivas seguem para a professora, que corrige com um comentário e lança a nota no boletim."
     },
     {
      "cena": "c06",
      "i": 4,
-     "inicio": 155.02,
-     "fim": 158.428,
+     "inicio": 153.698,
+     "fim": 156.687,
      "texto": "Laura acompanha suas notas e o seu desempenho."
     }
    ]
@@ -241,21 +241,21 @@
      "cena": "c07",
      "i": 1,
      "inicio": 160.6,
-     "fim": 166.452,
-     "texto": "Boletins e relatórios saem em PDF, Excel ou CSV, com os mesmos filtros da tela."
+     "fim": 167.811,
+     "texto": "Boletins e relatórios saem em PDF, em Excel ou em CSV, com os mesmos filtros da tela."
     },
     {
      "cena": "c07",
      "i": 2,
-     "inicio": 166.802,
-     "fim": 169.246,
+     "inicio": 168.161,
+     "fim": 170.382,
      "texto": "Cada perfil vê apenas o que deve."
     },
     {
      "cena": "c07",
      "i": 3,
-     "inicio": 169.596,
-     "fim": 177.967,
+     "inicio": 170.732,
+     "fim": 178.017,
      "texto": "O administrador aprova novos professores, e o histórico registra cada operação: quem, quando, o antes e o depois."
     }
    ]
@@ -270,28 +270,28 @@
      "cena": "c08",
      "i": 1,
      "inicio": 180.6,
-     "fim": 187.743,
+     "fim": 187.939,
      "texto": "OpenCL é um padrão aberto para executar o mesmo cálculo em paralelo, na GPU ou em CPUs compatíveis."
     },
     {
      "cena": "c08",
      "i": 2,
-     "inicio": 188.143,
-     "fim": 197.378,
+     "inicio": 188.339,
+     "fim": 197.82,
      "texto": "No PlusEduc, um kernel processa milhares de notas de uma vez: cada grupo de trabalho calcula a média e a frequência de um aluno."
     },
     {
      "cena": "c08",
      "i": 3,
-     "inicio": 197.778,
-     "fim": 204.055,
+     "inicio": 198.22,
+     "fim": 203.841,
      "texto": "Abaixo de cinquenta mil registros, ou sem dispositivo, o mesmo cálculo segue em Python."
     },
     {
      "cena": "c08",
      "i": 4,
-     "inicio": 204.455,
-     "fim": 209.65,
+     "inicio": 204.241,
+     "fim": 209.065,
      "texto": "O ganho medido foi de um vírgula dois vezes, com um milhão de registros."
     }
    ]
@@ -306,20 +306,20 @@
      "cena": "c09",
      "i": 1,
      "inicio": 210.6,
-     "fim": 219.255,
+     "fim": 218.884,
      "texto": "O resultado: gestão centralizada, professor e aluno conectados, atividades personalizadas, correção automática e rastreabilidade."
     },
     {
      "cena": "c09",
      "i": 2,
-     "inicio": 219.655,
-     "fim": 224.419,
+     "inicio": 219.284,
+     "fim": 223.958,
      "texto": "Cem rotas documentadas e cento e noventa e quatro testes automatizados."
     },
     {
      "cena": "c09",
      "i": 3,
-     "inicio": 224.819,
+     "inicio": 224.358,
      "fim": 229.65,
      "texto": "Predição de risco e grupos de reforço otimizados são os próximos passos."
     }
@@ -335,7 +335,7 @@
      "cena": "c10",
      "i": 1,
      "inicio": 230.4,
-     "fim": 238.77,
+     "fim": 238.432,
      "texto": "Transformando dados em conhecimento, conhecimento em decisões, e decisões em novas oportunidades de aprendizagem."
     }
    ]
@@ -343,258 +343,258 @@
  ],
  "legendas": [
   {
-   "inicio": 3.6,
-   "fim": 6.933,
+   "inicio": 4.0,
+   "fim": 7.52,
    "texto": "Grupo oito. Ciência da\nComputação, UNINASSAU."
   },
   {
-   "inicio": 7.483,
-   "fim": 13.706,
+   "inicio": 8.79,
+   "fim": 14.09,
    "texto": "Nas disciplinas de Fábrica de Software e\nTópicos Avançados, apresentamos o PlusEduc."
   },
   {
    "inicio": 15.5,
-   "fim": 18.611,
+   "fim": 17.82,
    "texto": "Cada aluno aprende de uma forma diferente."
   },
   {
-   "inicio": 19.111,
-   "fim": 25.051,
+   "inicio": 18.531,
+   "fim": 23.711,
    "texto": "Mas identificar dificuldades, acompanhar\nresultados e transformar informações em"
   },
   {
-   "inicio": 25.091,
-   "fim": 27.333,
+   "inicio": 23.751,
+   "fim": 25.611,
    "texto": "decisões nem sempre é simples."
   },
   {
-   "inicio": 27.783,
-   "fim": 31.417,
+   "inicio": 26.269,
+   "fim": 29.553,
    "texto": "Foi para mudar isso que\ndesenvolvemos o PlusEduc:"
   },
   {
-   "inicio": 31.457,
-   "fim": 34.006,
+   "inicio": 29.593,
+   "fim": 32.469,
    "texto": "a gestão pedagógica, num só lugar."
   },
   {
    "inicio": 35.6,
-   "fim": 41.328,
+   "fim": 41.596,
    "texto": "Por dentro, a interface em React e TypeScript\nconversa com uma API REST em Python,"
   },
   {
-   "inicio": 41.368,
-   "fim": 46.152,
+   "inicio": 41.636,
+   "fim": 45.52,
    "texto": "feita com FastAPI, que concentra\nas regras de negócio e a segurança."
   },
   {
-   "inicio": 46.552,
-   "fim": 48.368,
+   "inicio": 47.517,
+   "fim": 48.971,
    "texto": "Os dados ficam no MongoDB."
   },
   {
-   "inicio": 48.768,
-   "fim": 54.149,
+   "inicio": 49.577,
+   "fim": 54.656,
    "texto": "O Google Gemini gera atividades, e o\nOpenCL calcula estatísticas em paralelo."
   },
   {
-   "inicio": 54.549,
-   "fim": 59.65,
+   "inicio": 55.172,
+   "fim": 59.455,
    "texto": "O Electron leva tudo ao desktop, e o\nUltra Motion dá fluidez à interface."
   },
   {
    "inicio": 60.6,
-   "fim": 63.287,
+   "fim": 62.272,
    "texto": "Este é o painel da professora Helena."
   },
   {
-   "inicio": 63.637,
-   "fim": 68.867,
+   "inicio": 64.051,
+   "fim": 68.41,
    "texto": "Média, frequência e entregas,\ncalculadas a partir dos lançamentos reais."
   },
   {
-   "inicio": 69.217,
-   "fim": 71.67,
+   "inicio": 69.018,
+   "fim": 71.227,
    "texto": "Em destaque, os alunos em atenção:"
   },
   {
-   "inicio": 71.71,
-   "fim": 76.988,
-   "texto": "média abaixo de seis, ou frequência\nabaixo de setenta e cinco por cento."
+   "inicio": 71.267,
+   "fim": 77.397,
+   "texto": "média abaixo de seis pontos, ou frequência\nabaixo de setenta e cinco por cento."
   },
   {
-   "inicio": 77.338,
-   "fim": 80.244,
+   "inicio": 78.061,
+   "fim": 81.006,
    "texto": "Filtros por turma, disciplina e período."
   },
   {
-   "inicio": 80.644,
-   "fim": 86.754,
+   "inicio": 81.658,
+   "fim": 87.21,
    "texto": "Em Turmas, alunos e professores são cadastrados,\ncada série recebe as suas matérias,"
   },
   {
-   "inicio": 86.794,
-   "fim": 89.65,
+   "inicio": 87.25,
+   "fim": 89.479,
    "texto": "e notas e frequência ficam lado a lado."
   },
   {
    "inicio": 90.6,
-   "fim": 92.621,
+   "fim": 92.7,
    "texto": "Agora, o coração do PlusEduc."
   },
   {
-   "inicio": 93.121,
-   "fim": 98.068,
+   "inicio": 93.332,
+   "fim": 98.172,
    "texto": "Primeiro, o sistema analisa notas,\nfrequência e lacunas da aluna Laura."
   },
   {
-   "inicio": 98.368,
-   "fim": 104.238,
+   "inicio": 100.539,
+   "fim": 105.159,
    "texto": "Uma regra explicável calcula a prioridade\ne recomenda reforçar frações equivalentes,"
   },
   {
-   "inicio": 104.278,
-   "fim": 105.615,
+   "inicio": 105.199,
+   "fim": 106.499,
    "texto": "mostrando o porquê."
   },
   {
-   "inicio": 105.965,
-   "fim": 109.03,
+   "inicio": 107.294,
+   "fim": 109.514,
    "texto": "Isso é cálculo, não inteligência artificial."
   },
   {
-   "inicio": 109.53,
-   "fim": 115.105,
+   "inicio": 110.909,
+   "fim": 115.389,
    "texto": "Um clique preenche o formulário, e a\nprofessora marca a adaptação para dislexia."
   },
   {
-   "inicio": 115.555,
-   "fim": 120.853,
+   "inicio": 115.978,
+   "fim": 120.99,
    "texto": "Aí entra a IA: o backend monta o pedido\nao Google Gemini, com série, tópico,"
   },
   {
-   "inicio": 120.893,
-   "fim": 124.195,
+   "inicio": 121.03,
+   "fim": 123.998,
    "texto": "dificuldades e adaptações,\ne valida a resposta."
   },
   {
-   "inicio": 124.545,
-   "fim": 130.141,
+   "inicio": 124.531,
+   "fim": 130.291,
    "texto": "Sem chave ou sem conexão, um gerador de\nreserva assume, como nesta gravação, e a"
   },
   {
-   "inicio": 130.181,
-   "fim": 131.081,
+   "inicio": 130.331,
+   "fim": 131.188,
    "texto": "tela avisa."
   },
   {
-   "inicio": 131.305,
-   "fim": 134.65,
+   "inicio": 131.228,
+   "fim": 134.048,
    "texto": "A professora revisa e\nenvia direto para a aluna."
   },
   {
    "inicio": 135.6,
-   "fim": 141.452,
+   "fim": 141.1,
    "texto": "Do outro lado, Laura recebe a atividade\nno portal, no computador ou no celular."
   },
   {
-   "inicio": 141.802,
-   "fim": 147.135,
+   "inicio": 142.425,
+   "fim": 146.285,
    "texto": "Ela responde e, ao enviar, as questões\nobjetivas são corrigidas na hora."
   },
   {
-   "inicio": 147.485,
-   "fim": 153.433,
+   "inicio": 146.799,
+   "fim": 152.299,
    "texto": "As discursivas seguem para a professora,\nque corrige com um comentário e lança a"
   },
   {
-   "inicio": 153.473,
-   "fim": 154.67,
+   "inicio": 152.339,
+   "fim": 153.239,
    "texto": "nota no boletim."
   },
   {
-   "inicio": 155.02,
-   "fim": 158.428,
+   "inicio": 153.698,
+   "fim": 156.598,
    "texto": "Laura acompanha suas\nnotas e o seu desempenho."
   },
   {
    "inicio": 160.6,
-   "fim": 166.452,
-   "texto": "Boletins e relatórios saem em PDF, Excel\nou CSV, com os mesmos filtros da tela."
+   "fim": 167.62,
+   "texto": "Boletins e relatórios saem em PDF, em Excel\nou em CSV, com os mesmos filtros da tela."
   },
   {
-   "inicio": 166.802,
-   "fim": 169.246,
+   "inicio": 168.161,
+   "fim": 170.201,
    "texto": "Cada perfil vê apenas o que deve."
   },
   {
-   "inicio": 169.596,
-   "fim": 175.46,
+   "inicio": 170.732,
+   "fim": 175.832,
    "texto": "O administrador aprova novos professores,\ne o histórico registra cada operação:"
   },
   {
-   "inicio": 175.5,
-   "fim": 177.967,
+   "inicio": 175.872,
+   "fim": 177.812,
    "texto": "quem, quando, o antes e o depois."
   },
   {
    "inicio": 180.6,
-   "fim": 186.464,
+   "fim": 186.58,
    "texto": "OpenCL é um padrão aberto para executar\no mesmo cálculo em paralelo, na GPU ou em"
   },
   {
-   "inicio": 186.504,
-   "fim": 187.743,
+   "inicio": 186.62,
+   "fim": 187.72,
    "texto": "CPUs compatíveis."
   },
   {
-   "inicio": 188.143,
-   "fim": 192.539,
+   "inicio": 188.339,
+   "fim": 192.853,
    "texto": "No PlusEduc, um kernel processa\nmilhares de notas de uma vez:"
   },
   {
-   "inicio": 192.579,
-   "fim": 197.378,
+   "inicio": 192.893,
+   "fim": 197.82,
    "texto": "cada grupo de trabalho calcula a\nmédia e a frequência de um aluno."
   },
   {
-   "inicio": 197.778,
-   "fim": 204.055,
+   "inicio": 198.22,
+   "fim": 203.66,
    "texto": "Abaixo de cinquenta mil registros, ou sem\ndispositivo, o mesmo cálculo segue em Python."
   },
   {
-   "inicio": 204.455,
-   "fim": 209.65,
+   "inicio": 204.241,
+   "fim": 208.261,
    "texto": "O ganho medido foi de um vírgula dois\nvezes, com um milhão de registros."
   },
   {
    "inicio": 210.6,
-   "fim": 215.564,
+   "fim": 215.226,
    "texto": "O resultado: gestão centralizada,\nprofessor e aluno conectados, atividades"
   },
   {
-   "inicio": 215.604,
-   "fim": 219.255,
+   "inicio": 215.266,
+   "fim": 218.711,
    "texto": "personalizadas, correção\nautomática e rastreabilidade."
   },
   {
-   "inicio": 219.655,
-   "fim": 224.419,
+   "inicio": 219.284,
+   "fim": 223.753,
    "texto": "Cem rotas documentadas e cento e\nnoventa e quatro testes automatizados."
   },
   {
-   "inicio": 224.819,
-   "fim": 229.65,
+   "inicio": 224.358,
+   "fim": 229.457,
    "texto": "Predição de risco e grupos de reforço\notimizados são os próximos passos."
   },
   {
    "inicio": 230.4,
-   "fim": 236.488,
+   "fim": 236.24,
    "texto": "Transformando dados em conhecimento,\nconhecimento em decisões, e decisões em novas"
   },
   {
-   "inicio": 236.528,
-   "fim": 238.77,
+   "inicio": 236.28,
+   "fim": 237.92,
    "texto": "oportunidades de aprendizagem."
   }
  ]

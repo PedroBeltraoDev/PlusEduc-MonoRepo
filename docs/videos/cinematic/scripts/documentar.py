@@ -50,8 +50,10 @@ def main() -> None:
     words = sum(len(f["texto"].split()) for c in tl["cenas"] for f in c["falas"])
     out = [f"# {rot['titulo']} — roteiro completo", "",
            f"Duração: {rot['duracao']} s · 1920×1080 · {rot['fps']} fps · narração em português do Brasil ({words} palavras).", "",
-           f"Voz: {rot['voz']['modelo']}; referência: {rot['voz']['referencia']}.", "",
-           "Os tempos abaixo são os REAIS da narração final (gerados por scripts/montar_timeline.py).", ""]
+                      "**Roteiro de dublagem.** O vídeo final sai sem narração: a equipe grava a voz por cima. Cada fala tem início e fim",
+           "no vídeo (gerados por scripts/montar_timeline.py a partir de uma narração-guia); os destaques, a câmera e os textos",
+           "da tela acompanham esses tempos, então vale começar cada fala no instante indicado e não passar do fim da cena.",
+           "O arquivo `guia_narracao.wav` (opcional) toca a narração-guia nos tempos certos para ensaiar.", ""]
     for c in tl["cenas"]:
         out += [f"## {c['id'][1:]} · {c['titulo']} ({mmss(c['inicio'])} – {mmss(c['fim'])})", "", f"**Visual:** {VISUAL.get(c['id'], '')}", ""]
         if c["id"] in FONTES:

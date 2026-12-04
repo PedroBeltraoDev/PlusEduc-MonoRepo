@@ -1,13 +1,13 @@
 # PlusEduc — Cinematic Product Presentation
 
-Vídeo de apresentação do PlusEduc: 4 minutos, 1920×1080 a 60 fps, H.264, narração em português do Brasil, legendas
-sincronizadas e trilha original. Montado por código (Remotion) sobre **telas reais** do sistema, capturadas com o
+Vídeo de apresentação do PlusEduc: 4 minutos, 1920×1080 a 60 fps, H.264, trilha e efeitos originais. A versão final
+sai **sem narração**: a equipe dubla por cima seguindo o `ROTEIRO.md` (início e fim de cada fala) e as legendas-guia. Montado por código (Remotion) sobre **telas reais** do sistema, capturadas com o
 frontend e o backend do próprio repositório rodando contra um **banco isolado com dados fictícios**.
 
 | Pasta / arquivo | Conteúdo |
 |---|---|
 | `roteiro.json` | texto da narração por cena (janelas fixas que somam 240 s), pausas e mapa de pronúncia |
-| `ROTEIRO.md` | roteiro completo com os tempos reais, o visual de cada cena e a fonte dos dados exibidos |
+| `ROTEIRO.md` | roteiro de dublagem: texto e tempo de cada fala, o visual de cada cena e a fonte dos dados exibidos |
 | `YOUTUBE.md` | título, descrição com capítulos, tags e créditos para publicar |
 | `scripts/` | produção: dados de demonstração, capturas, narração, linha do tempo, trilha, mixagem, documentação |
 | `remotion/` | projeto editável do vídeo (cenas em React/TypeScript, telas capturadas, fontes, linha do tempo) |
@@ -28,7 +28,7 @@ frontend e o backend do próprio repositório rodando contra um **banco isolado 
 4. **Pedido ao Gemini** — `scripts/pedido_gemini.py` gera o texto do pedido com o próprio `GeminiService.build_prompt`
    para a aluna da demonstração; é esse texto que aparece na cena de IA. Sem chave configurada, a geração usou o
    gerador de reserva (`DemoAIService`), e o vídeo diz isso.
-5. **Narração** — `scripts/narrar.py` sintetiza cada fala com o Chatterbox Multilingual (Resemble AI, MIT), em
+5. **Narração-guia** (só para cronometrar; não vai no vídeo) — `scripts/narrar.py` sintetiza cada fala com o Chatterbox Multilingual (Resemble AI, MIT), em
    português, condicionado por uma voz **sintética** grave criada em `scripts/referencia_voz.py` (Kokoro-82M, Apache-2.0,
    lida mais devagar e transposta −3,5 semitons). Nenhuma voz real foi clonada. Cada fala gera candidatas e fica a
    melhor por inteligibilidade (transcrição com Whisper), tom médio (~112 Hz) e ritmo.
@@ -36,7 +36,8 @@ frontend e o backend do próprio repositório rodando contra um **banco isolado 
    janela de cada cena e gera `remotion/src/data/timeline.json` e o SRT, quebrando as legendas nos tempos das palavras.
 7. **Trilha e efeitos** — `scripts/trilha.py` compõe e sintetiza a trilha (96 BPM: cada virada de cena cai numa barra;
    ré menor, pad, baixo, arpejo, impactos) e `scripts/mixar.py` sintetiza os efeitos, trata a voz (EQ, de-esser,
-   compressão), aplica ducking da trilha sob a voz e normaliza para −14 LUFS / −1 dBTP. Tudo original.
+   compressão), abaixa a trilha nos tempos das falas e normaliza para −14 LUFS / −1 dBTP. Com `--sem-voz`, o áudio do
+   vídeo leva só trilha + efeitos, no mesmo ganho, para a voz dublada entrar por cima no nível certo. Tudo original.
 8. **Vídeo** — `remotion/`: as cenas leem a linha do tempo, então destaques, câmera e textos acompanham a narração.
 
 ## Reproduzir
@@ -46,18 +47,20 @@ frontend e o backend do próprio repositório rodando contra um **banco isolado 
 python scripts/narrar.py roteiro.json VOZ/ --candidatos 3
 python scripts/montar_timeline.py roteiro.json VOZ/ remotion/src/data/timeline.json legendas.srt
 python scripts/trilha.py remotion/src/data/timeline.json trilha.wav
-python scripts/mixar.py remotion/src/data/timeline.json VOZ/ trilha.wav MIX/
-cp MIX/mix.wav remotion/public/audio/mix.wav
+python scripts/mixar.py remotion/src/data/timeline.json VOZ/ trilha.wav MIX/ --sem-voz
+python scripts/documentar.py roteiro.json remotion/src/data/timeline.json ROTEIRO.md
 
 # vídeo
 cd remotion && npm ci
 npx remotion studio                                   # edição/preview
-npx remotion render PlusEducCinematic out/PlusEduc_Cinematic_Presentation_1080p.mp4
-npx remotion render PlusEducCinematic out/PlusEduc_Cinematic_Presentation_4K.mp4 --scale=2
+npx remotion render PlusEducCinematicClean out/video.mp4 --muted   # sem legendas gravadas
+ffmpeg -i out/video.mp4 -i ../MIX/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest \
+       PlusEduc_Cinematic_Presentation_1080p.mp4
 npx remotion still Thumbnail out/thumbnail.jpg --frame=299 --scale=0.6667
 ```
 
-`PlusEducCinematicClean` é a mesma composição sem legendas gravadas (para usar só o SRT).
+`PlusEducCinematic` é a mesma composição com as legendas gravadas na imagem. Para a dublagem, monte a voz da equipe
+sobre `mix.wav` (ou sobre `stem_trilha.wav` + `stem_sfx.wav`) e substitua a faixa de áudio do MP4.
 
 ## Compromissos de conteúdo
 

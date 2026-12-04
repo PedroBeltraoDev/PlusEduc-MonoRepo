@@ -1,12 +1,15 @@
 """Mixagem final: voz tratada + trilha com ducking automático + efeitos sonoros sincronizados, em −14 LUFS.
 
-    python mixar.py <timeline.json> <pasta da voz> <trilha.wav> <saida_dir>
+    python mixar.py <timeline.json> <pasta da voz> <trilha.wav> <saida_dir> [--sem-voz]
 
 Gera em <saida_dir>:
   stem_voz.wav     narração posicionada (cadeia: passa-altas, EQ de calor/presença, de-esser, compressor, sala curta)
   stem_trilha.wav  trilha com ducking (−10 dB sob a voz, ataque 60 ms, liberação 450 ms)
   stem_sfx.wav     efeitos originais sintetizados (whooshes nas viradas, toques nos destaques, impactos)
   mix.wav          soma normalizada para −14 LUFS integrado e pico real ≤ −1 dBTP (loudnorm do ffmpeg, 2 passagens)
+
+Com --sem-voz (versão para a equipe dublar): mix.wav leva só trilha + efeitos, com o mesmo ganho que o mix com a
+narração-guia recebeu; o ducking segue os tempos das falas, então a voz gravada pela equipe entra no lugar certo.
 
 O plano de cada fala (início e ajuste de andamento) vem de <pasta da voz>/plano_mixagem.json (montar_timeline.py).
 Quando o andamento é < 1, a fala é comprimida no tempo com o Rubber Band preservando formantes (timbre da voz).
@@ -263,13 +266,11 @@ def main() -> None:
     music = music[:n]
     if len(music) < n:
         music = np.pad(music, ((0, n - len(music)), (0, 0)))
-    # detector de fala (RMS em 20 ms acima de −40 dBFS) suavizado: ataque 60 ms, liberação 450 ms
-    hop = SR // 50
-    nb = n // hop + 1
-    padded = np.zeros(nb * hop)
-    padded[:n] = vbus
-    rms = np.sqrt((padded.reshape(nb, hop) ** 2).mean(axis=1))
-    vad = np.repeat((rms > 10 ** (-40 / 20)).astype(float), hop)[:n]
+    # ducking guiado pelos TEMPOS DAS FALAS na linha do tempo (vale para a narração-guia e para a dublagem da equipe)
+    vad = np.zeros(n)
+    for c in tl["cenas"]:
+        for fl in c["falas"]:
+            vad[int(max(0, fl["inicio"] - 0.05) * SR):int(min(tl["duracao"], fl["fim"] + 0.1) * SR)] = 1
     active = np.clip(follower(vad, 0.06, 0.45) * 1.15, 0, 1)
     duck_db = -10 * active
     music_d = music * (10 ** (duck_db / 20))[:, None] * 0.56  # leito ~5 dB abaixo da voz; ~15 dB sob a fala
@@ -280,14 +281,34 @@ def main() -> None:
     if peak > 0.98:
         mix *= 0.98 / peak
 
-    sf.write(out / "stem_voz.wav", voice.astype(np.float32), SR, subtype="PCM_24")
+    sf.write(out / "stem_voz_guia.wav", voice.astype(np.float32), SR, subtype="PCM_24")
     sf.write(out / "stem_trilha.wav", music_d.astype(np.float32), SR, subtype="PCM_24")
     sf.write(out / "stem_sfx.wav", sfx.astype(np.float32), SR, subtype="PCM_24")
     raw = out / "mix_bruto.wav"
     sf.write(raw, mix.astype(np.float32), SR, subtype="FLOAT")
-    stats = loudnorm(raw, out / "mix.wav")
+    stats = loudnorm(raw, out / "mix_com_guia.wav")
     raw.unlink()
-    print(f"mix: {out / 'mix.wav'}  {stats['output_i']} LUFS, pico {stats['output_tp']} dBTP, LRA {stats['output_lra']}")
+    print(f"mix com narração-guia: {stats['output_i']} LUFS, pico {stats['output_tp']} dBTP")
+    if SEM_VOZ:
+        # versão para dublagem: trilha + efeitos com o MESMO ganho que o mix com voz recebeu, para a voz da equipe
+        # entrar por cima no nível certo (−14 LUFS com a voz)
+        gain = 10 ** ((float(stats["output_i"]) - float(stats["input_i"])) / 20)
+        bed = (music_d + sfx) * gain
+        peak = np.abs(bed).max()
+        if peak > 0.89:
+            bed *= 0.89 / peak
+        sf.write(out / "mix.wav", bed.astype(np.float32), SR, subtype="PCM_24")
+        for name in ("stem_trilha.wav", "stem_sfx.wav", "stem_voz_guia.wav"):
+            x, _ = sf.read(out / name, dtype="float64")
+            sf.write(out / name, (x * gain).astype(np.float32), SR, subtype="PCM_24")
+        print(f"mix sem voz (para dublagem): {out / 'mix.wav'}  ganho {20 * np.log10(gain):+.1f} dB")
+    else:
+        (out / "mix_com_guia.wav").replace(out / "mix.wav")
+
+
+SEM_VOZ = "--sem-voz" in sys.argv
+if SEM_VOZ:
+    sys.argv.remove("--sem-voz")
 
 
 if __name__ == "__main__":
