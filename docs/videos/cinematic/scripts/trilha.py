@@ -212,7 +212,7 @@ def main() -> None:
     cen = {c["id"]: c for c in tl["cenas"]}
     c2 = cen["c02"]
     sol = c2["falas"][-1]["inicio"]  # virada problema → solução
-    end_card = min(cen["c10"]["falas"][0]["inicio"] + 0.86 * (cen["c10"]["falas"][0]["fim"] - cen["c10"]["falas"][0]["inicio"]), 237.0)
+    end_card = min(cen["c10"]["falas"][0]["inicio"] + 0.86 * (cen["c10"]["falas"][0]["fim"] - cen["c10"]["falas"][0]["inicio"]), 236.7)
 
     pad = pad_layer()
     bass = bass_layer()

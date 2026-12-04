@@ -9,7 +9,7 @@
   "cfg_weight": 0.3
  },
  "pronuncia": {
-  "PlusEduc": "Plâs Éduc",
+  "PlusEduc": "Plus Éduc",
   "UNINASSAU": "Uninassáu",
   "TypeScript": "Taipiscript",
   "React": "Riéct",
@@ -24,7 +24,7 @@
   "CPUs": "cê pê us",
   "PDF": "pê dê éfe",
   "CSV": "cê ésse vê",
-  "Excel": "Écsel",
+  "Excel": "Éksel",
   "backend": "béquend",
   "kernel": "kérnel",
   "desktop": "désktop",
@@ -35,7 +35,7 @@
    "id": "c01",
    "inicio": 0,
    "fim": 15,
-   "entrada": 3.6,
+   "entrada": 4.0,
    "titulo": "Abertura e equipe",
    "falas": [
     {
@@ -110,7 +110,7 @@
      "pausa": 0.35
     },
     {
-     "texto": "Em destaque, os alunos em atenção: média abaixo de seis, ou frequência abaixo de setenta e cinco por cento.",
+     "texto": "Em destaque, os alunos em atenção: média abaixo de seis pontos, ou frequência abaixo de setenta e cinco por cento.",
      "pausa": 0.35
     },
     {
@@ -197,7 +197,7 @@
    "titulo": "Relatórios, administração e segurança",
    "falas": [
     {
-     "texto": "Boletins e relatórios saem em PDF, Excel ou CSV, com os mesmos filtros da tela.",
+     "texto": "Boletins e relatórios saem em PDF, em Excel ou em CSV, com os mesmos filtros da tela.",
      "pausa": 0.35
     },
     {
@@ -230,7 +230,7 @@
      "pausa": 0.4
     },
     {
-     "texto": "O ganho medido foi de um vírgula dois vezes, com um milhão de registros.",
+     "texto": "O ganho medido foi de um vírgula dois vezes, num lote de um milhão de registros.",
      "pausa": 0.2
     }
    ]

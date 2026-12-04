@@ -41,7 +41,29 @@ def fonetica(texto: str, mapa: dict[str, str]) -> str:
     return out
 
 
+UNI = "zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove".split()
+DEZ = "_ _ vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".split()
+CEN = "_ cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split()
+
+
+def extenso(n: int) -> str:
+    """Número por extenso (0 a 999 999), para comparar a transcrição do Whisper (que escreve algarismos) com o texto."""
+    if n < 20:
+        return UNI[n]
+    if n < 100:
+        return DEZ[n // 10] + ("" if n % 10 == 0 else " e " + UNI[n % 10])
+    if n == 100:
+        return "cem"
+    if n < 1000:
+        return CEN[n // 100] + ("" if n % 100 == 0 else " e " + extenso(n % 100))
+    mil = "mil" if n // 1000 == 1 else extenso(n // 1000) + " mil"
+    return mil + ("" if n % 1000 == 0 else " e " + extenso(n % 1000))
+
+
 def norm(s: str) -> str:
+    s = re.sub(r"(\d+),(\d+)", lambda m: f"{m.group(1)} virgula {m.group(2)}", s)
+    s = s.replace("%", " por cento")
+    s = re.sub(r"\d+", lambda m: extenso(int(m.group(0))) if int(m.group(0)) < 10**6 else m.group(0), s.replace(".", "") if re.search(r"\d\.\d{3}", s) else s)
     s = unicodedata.normalize("NFKD", s.lower())
     s = "".join(c for c in s if not unicodedata.combining(c))
     return " ".join(re.findall(r"[a-z0-9]+", s))
@@ -96,7 +118,7 @@ def main() -> None:
                 sim = max(difflib.SequenceMatcher(None, norm(texto), norm(hyp)).ratio(),
                           difflib.SequenceMatcher(None, norm(falado), norm(hyp)).ratio())
                 cps = len(norm(texto)) / max(dur, 0.1)
-                score = sim - abs(f0m - TARGET_F0) / 80 - (0.3 if not 9.0 <= cps <= 17.5 else 0)
+                score = sim - abs(f0m - TARGET_F0) / 80 - (0.3 if not 9.0 <= cps <= 17.5 else 0) - (0.06 if cps > 15.5 else 0)  # cadência contida
                 print(f"{key} seed={seed} dur={dur:.2f}s f0={f0m:.0f} sim={sim:.3f} cps={cps:.1f} score={score:.3f}", flush=True)
                 if best is None or score > best["score"]:
                     best = {"score": score, "y": y, "sr": sr, "dur": dur, "f0": f0m, "sim": sim, "cps": cps, "hyp": hyp}

@@ -15,9 +15,9 @@ export const S10Closing: React.FC = () => {
   const c = cena('c10');
   const F = (k = 0) => fala(c, 1, k);
   const dur = c.fim - c.inicio;
-  const endAt = Math.min(F(0.86), dur - 3.0); // a marca pousa sobre as últimas palavras
+  const endAt = Math.min(F(0.86), dur - 3.3); // a marca pousa sobre as últimas palavras
   const wallOut = tw(f, [endAt - 0.3, endAt + 0.6], [0, 1]);
-  const toBlack = tw(f, [dur - 0.9, dur - 0.05], [0, 1]);
+  const toBlack = tw(f, [dur - 0.75, dur - 0.04], [0, 1]);
   const drift = t * 26;
   return (
     <AbsoluteFill>
@@ -37,7 +37,7 @@ export const S10Closing: React.FC = () => {
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: 1 - wallOut }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 22, flexWrap: 'wrap', justifyContent: 'center', width: 1500 }}>
           {CHAIN.map((w, i) => {
-            const at = F([0.02, 0.22, 0.5, 0.78][i]);
+            const at = F([0.02, 0.2, 0.42, 0.62][i]);
             const k = Math.min(1, sp(f, at, SPRING.enter));
             const last = i === CHAIN.length - 1;
             return (

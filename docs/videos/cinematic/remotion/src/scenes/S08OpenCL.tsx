@@ -129,13 +129,13 @@ export const S08OpenCL: React.FC = () => {
                     );
                   })}
                 </svg>
-                <div style={{ fontFamily: MONO, fontSize: 16, color: SEG_COL[s], opacity: Math.min(1, sp(f, keyOn.out, SPRING.snappy)) }}>aluno {s + 1}: média · freq.</div>
+                <div style={{ fontFamily: MONO, fontSize: 16, color: SEG_COL[s], opacity: Math.min(1, sp(f, keyOn.out, SPRING.snappy)) }}>aluno {s + 1}</div>
               </div>
             ))}
           </div>
           <div style={{ display: 'flex', gap: 22, marginTop: 26, fontFamily: FONT, fontSize: 19, color: C.mist }}>
-            <span style={{ opacity: loopK }}>● work-items somam fatias intercaladas</span>
-            <span style={{ opacity: Math.min(1, redK * 2) }}>● redução em árvore na memória local, com barreiras</span>
+            <span style={{ opacity: loopK }}>● cada grupo de trabalho soma as notas de um aluno, em fatias intercaladas</span>
+            <span style={{ opacity: Math.min(1, redK * 2) }}>● soma em árvore na memória local → média e frequência</span>
           </div>
         </div>
         {/* trecho real do kernel */}

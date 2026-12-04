@@ -4,7 +4,7 @@
 
 Gera em <saida_dir>:
   stem_voz.wav     narração posicionada (cadeia: passa-altas, EQ de calor/presença, de-esser, compressor, sala curta)
-  stem_trilha.wav  trilha com ducking (−11 dB sob a voz, ataque 60 ms, liberação 450 ms)
+  stem_trilha.wav  trilha com ducking (−10 dB sob a voz, ataque 60 ms, liberação 450 ms)
   stem_sfx.wav     efeitos originais sintetizados (whooshes nas viradas, toques nos destaques, impactos)
   mix.wav          soma normalizada para −14 LUFS integrado e pico real ≤ −1 dBTP (loudnorm do ffmpeg, 2 passagens)
 
@@ -263,10 +263,16 @@ def main() -> None:
     music = music[:n]
     if len(music) < n:
         music = np.pad(music, ((0, n - len(music)), (0, 0)))
-    env = follower(vbus, 0.06, 0.45)
-    active = np.clip((20 * np.log10(env + 1e-9) + 48) / 12, 0, 1)  # 0 em silêncio, 1 com voz
-    duck_db = -11 * active
-    music_d = music * (10 ** (duck_db / 20))[:, None] * 0.5  # leito ~6 dB abaixo da voz; ~17 dB sob a fala
+    # detector de fala (RMS em 20 ms acima de −40 dBFS) suavizado: ataque 60 ms, liberação 450 ms
+    hop = SR // 50
+    nb = n // hop + 1
+    padded = np.zeros(nb * hop)
+    padded[:n] = vbus
+    rms = np.sqrt((padded.reshape(nb, hop) ** 2).mean(axis=1))
+    vad = np.repeat((rms > 10 ** (-40 / 20)).astype(float), hop)[:n]
+    active = np.clip(follower(vad, 0.06, 0.45) * 1.15, 0, 1)
+    duck_db = -10 * active
+    music_d = music * (10 ** (duck_db / 20))[:, None] * 0.56  # leito ~5 dB abaixo da voz; ~15 dB sob a fala
 
     sfx = build_sfx(tl, n) * 0.5
     mix = voice + music_d + sfx
