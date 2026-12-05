@@ -48,7 +48,7 @@ Pedro Antônio Silva Pedroso Beltrão · André Marcílio da Silva Ferreira · E
 Disciplinas: Fábrica de Software e Tópicos Avançados
 
 Créditos de produção
-Narração: a própria equipe (dublagem sobre a versão sem voz).
+Narração: voz sintética original em português (Chatterbox Multilingual, licença MIT), sem clonagem de voz real.
 Trilha e efeitos: compostos e sintetizados para este vídeo (originais).
 Fontes: Inter e JetBrains Mono (SIL Open Font License). Vídeo montado com Remotion.
 Todos os nomes de alunos e professores exibidos são fictícios.
@@ -61,7 +61,7 @@ TypeScript, MongoDB, Electron, UNINASSAU, Ciência da Computação, Fábrica de 
 ## Arquivos
 
 * Vídeo: `PlusEduc_Cinematic_Presentation_1080p.mp4` (e `_4K.mp4`, se disponível)
-* Legendas: `PlusEduc_Legendas_guia.pt-BR.srt` — feitas para os tempos do roteiro; se a dublagem mudar o ritmo, ajuste os
-  tempos (o YouTube também gera a sincronização automática a partir do texto: "Sincronizar automaticamente").
+* Legendas: `PlusEduc_Cinematic_Presentation.pt-BR.srt` (enviar como legenda "Português (Brasil)"; sincronizadas com a narração)
+* Versão sem narração, para dublagem: `PlusEduc_Cinematic_Presentation_1080p_sem_narracao.mp4`
 * Miniatura: `PlusEduc_Thumbnail.jpg` (1280×720)
 * Idioma do vídeo: Português (Brasil) · Categoria sugerida: Educação ou Ciência e tecnologia

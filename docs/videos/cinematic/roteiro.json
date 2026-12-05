@@ -3,8 +3,10 @@
  "duracao": 240,
  "fps": 60,
  "voz": {
-  "modelo": "dublagem da equipe (o vídeo final não traz narração sintética)",
-  "guia": "os tempos de cada fala vêm de uma narração-guia sintética usada só para cronometrar o roteiro"
+  "modelo": "Chatterbox Multilingual (Resemble AI, licença MIT), pt",
+  "referencia": "voz sintética original: Kokoro pm_alex (Apache-2.0) lida mais devagar e transposta -3,5 semitons; nenhuma voz real foi clonada",
+  "exaggeration": 0.6,
+  "cfg_weight": 0.3
  },
  "pronuncia": {
   "PlusEduc": "Plus Éduc",
