@@ -1,6 +1,6 @@
 # Manual Técnico — PlusEduc
 
-**Versão:** 1.0.0 · **Grupo 08** · Fábrica de Software + Tópicos Avançados · UNINASSAU · novembro de 2026
+**Versão:** 1.0.1 · **Grupo 08** · Fábrica de Software + Tópicos Avançados · UNINASSAU · novembro de 2026
 
 Este manual reúne o que é preciso para entender, instalar, executar e manter o PlusEduc. Ele descreve a versão da
 branch `main` do repositório <https://github.com/PedroBeltraoDev/PlusEduc-MonoRepo>. Os detalhes de cada assunto ficam
@@ -317,7 +317,8 @@ O ponto de partida previsto é a recomendação da seção 10.2 e as estatístic
 
 ```powershell
 cd PlusEduc-BE-Python
-$env:MONGODB_DATABASE = "pluseduc_teste"      # use um banco descartável (cópia do escola_db)
+.\.venv\Scripts\python.exe ..\docs\sprint-08\scripts\clonar_banco.py pluseduc_teste   # cópia descartável do escola_db
+$env:MONGODB_DATABASE = "pluseduc_teste"
 .\.venv\Scripts\python.exe -m pytest -q        # 194 testes
 
 cd ..\PlusEduc-UI
@@ -325,7 +326,9 @@ npm run type-check
 npm run build
 ```
 
-Parte dos testes usa o MongoDB real e dados de demonstração. Rode sempre contra uma cópia, nunca contra o banco em uso.
+Parte dos testes (`tests/*_real.py`) usa o MongoDB real e dados de demonstração. Rode sempre contra uma cópia, nunca
+contra o banco em uso: em um banco vazio esses testes falham (se o `escola_db` estiver vazio, rode antes o
+`scripts/seed_demo_population.py`). Eles também precisam do `JWT_SECRET` definido no `.env`.
 As regressões pela API e pela interface (Selenium), com evidências, ficam em `docs/sprint-08` a `docs/sprint-10`. O
 roteiro de capturas dos manuais fica em `docs/sprint-11/scripts`.
 
