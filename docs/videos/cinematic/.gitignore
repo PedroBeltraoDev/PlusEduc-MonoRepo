@@ -3,3 +3,4 @@ remotion/out/
 remotion/public/audio/*.wav
 *.mp4
 __pycache__/
+entrega/
