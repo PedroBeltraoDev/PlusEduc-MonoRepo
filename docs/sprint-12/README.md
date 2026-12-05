@@ -184,18 +184,19 @@ com o texto completo de cada bloco. A mesma sequência serve para a banca.
 Cada integrante fala cerca de 3 minutos; o total previsto é 9:45, dentro do limite de 10 minutos.
 
 **Situação:** o ensaio técnico (5.1) foi feito em 28/11. O **ensaio falado** da equipe, lendo o roteiro com o
-sistema em execução e cronometrando cada bloco, está marcado para 29/11, antes da gravação; o tempo medido e os
-ajustes serão registrados na entrega final.
+sistema em execução e cronometrando cada bloco, foi marcado para 29/11, antes da gravação, e serve só para a equipe
+treinar as falas da apresentação ao vivo.
 
 ## 6. Ajustes finais necessários antes da entrega (05/12)
 
 | Ajuste | Responsável | Situação |
 |---|---|---|
 | Preparar o `escola_db` para a gravação: backup, migração, reparo, desativar "Exemplo" ([checklist](../DEMO_AND_PRESENTATION.md#5-checklist)) | equipe | **feito em 28/11**: backup (cópia `escola_db_backup_20261128` e arquivos BSON), migração aplicada, 3 atividades e 3 respostas órfãs removidas, "Exemplo" desativada; verificação: 22 itens, 0 erros |
-| Criar o administrador no `escola_db` (`scripts/create_admin.py`; a senha é definida por quem cria) | Scrum Master | pendente |
+| Criar o administrador no `escola_db` (`scripts/create_admin.py`; a senha é definida por quem cria) | Scrum Master | pendente (conferido em 04/12: o `escola_db` ainda não tem ADMIN) |
 | Vídeos (seção 7) | equipe | **versão preliminar pronta em 28/11**; revisão da equipe até 04/12 |
 | Ensaio falado com cronômetro (seção 5.2) | equipe | marcado para 29/11 |
-| Publicar a tag `v1.0.0` e a release | Scrum Master | ver seção 4 |
+| Publicar a tag `v1.0.0` e a release | Scrum Master | **feito em 28/11**: releases PlusEduc 1.0.0 (`v1.0.0`) e PlusEduc 1.0.1 (`v1.0.1`, a mais recente) no GitHub |
+| Conferir o checklist da entrega final | Scrum Master | **feito em 04/12**: `pytest` com 194 aprovados (cópia do `escola_db`), `type-check` e `build` do frontend sem erros, documentação sem links quebrados; a instrução de testes do README passou a criar a cópia do banco com `clonar_banco.py` |
 
 ## 7. Vídeos
 

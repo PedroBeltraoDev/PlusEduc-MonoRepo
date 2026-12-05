@@ -137,8 +137,9 @@ Abra `http://localhost:5173`. Confira a API em `http://127.0.0.1:8080/health`.
 ### Testes
 
 ```powershell
-# backend: 194 testes (use um banco descartável para não tocar nos dados de demonstração)
+# backend: 194 testes, contra uma cópia descartável do escola_db (nunca o banco em uso)
 cd PlusEduc-BE-Python
+.\.venv\Scripts\python.exe ..\docs\sprint-08\scripts\clonar_banco.py pluseduc_teste
 $env:MONGODB_DATABASE = "pluseduc_teste"
 .\.venv\Scripts\python.exe -m pytest -q
 
@@ -147,6 +148,11 @@ cd ..\PlusEduc-UI
 npm run type-check
 npm run build
 ```
+
+Parte dos testes do backend (`tests/*_real.py`) usa o MongoDB de verdade e precisa de dados de demonstração: por isso a
+suíte roda numa cópia do `escola_db` (o `clonar_banco.py` apaga e recria só o banco de destino e se recusa a usar o
+`escola_db` como destino). Se o `escola_db` estiver vazio, popule-o antes com `scripts\seed_demo_population.py`. Esses
+testes também leem o `JWT_SECRET` do `.env` (seção 1). Em um banco vazio ou sem `JWT_SECRET`, eles falham.
 
 A regressão
 funcional contra o sistema em execução (111 casos de API, 91 de navegação e 15 de validação pela interface) está em

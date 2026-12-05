@@ -1,4 +1,4 @@
-# Situação dos requisitos (Sprint 12 — versão final 1.0.0)
+# Situação dos requisitos (Sprint 12 — versão final 1.0.1)
 
 Rastreabilidade entre o plano de projeto (`PLANO_DE_PROJETO_FABRICA_DE_SOFTWARE.md`) e o sistema como está hoje.
 "Evidência" aponta o caso de teste que exercita o requisito (catálogo em `docs/sprint-09/resultados/`) ou o documento da sprint em que foi demonstrado.

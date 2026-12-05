@@ -242,7 +242,8 @@ Parte dos testes usa repositórios em memória (não precisa de MongoDB) e parte
 
 ```powershell
 $env:MONGODB_REQUIRED = "false"
-$env:MONGODB_DATABASE = "pluseduc_testes"   # copie o escola_db para ele antes (ver docs/sprint-08/scripts/clonar_banco.py)
+.\.venv\Scripts\python.exe ..\docs\sprint-08\scripts\clonar_banco.py pluseduc_testes   # cópia do escola_db
+$env:MONGODB_DATABASE = "pluseduc_testes"
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
